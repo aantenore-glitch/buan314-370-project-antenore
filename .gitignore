@@ -1,0 +1,7 @@
+# Raw data over 50 MB: reproduce with scripts/01_download_data.R
+data/raw/ny_sparcs_2022_maternal.csv
+
+# R session files
+.Rhistory
+.RData
+.Rproj.user/

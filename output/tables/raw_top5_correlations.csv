@@ -1,0 +1,11 @@
+"target","variable","r"
+"total_charges","total_costs",0.8425
+"total_charges","length_of_stay",0.6658
+"total_charges","operating_certificate_number",0.2428
+"total_charges","apr_severity_of_illness_code",0.2417
+"total_charges","major_extreme_severity",0.2304
+"major_extreme_severity","apr_severity_of_illness_code",0.7461
+"major_extreme_severity","length_of_stay",0.2334
+"major_extreme_severity","total_charges",0.2304
+"major_extreme_severity","total_costs",0.214
+"major_extreme_severity","operating_certificate_number",0.0682

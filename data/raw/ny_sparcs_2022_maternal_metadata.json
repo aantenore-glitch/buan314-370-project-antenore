@@ -1,0 +1,16 @@
+{
+  "dataset": "Hospital Inpatient Discharges (SPARCS De-Identified): 2022",
+  "dataset_id": "5dtw-tffi",
+  "publisher": "New York State Department of Health, Health Data NY",
+  "filter": "apr_mdc_code = '14' (Pregnancy, Childbirth and the Puerperium)",
+  "api_url": "https://health.data.ny.gov/resource/5dtw-tffi.csv?$where=apr_mdc_code%3D%2714%27&$order=%3Aid&$limit=1000000",
+  "download_started_utc": "2026-12-13T06:56:40Z",
+  "download_finished_utc": "2026-12-13T06:59:45Z",
+  "file": "data/raw/ny_sparcs_2022_maternal.csv",
+  "file_size_bytes": 96223390,
+  "file_size_mb": 91.77,
+  "sha256": "c8c89044d594b67bad61d97215b39df91bf41ebe3e70ff14ed91db4965f339fd",
+  "rows": 221014,
+  "columns": 33,
+  "r_version": "R version 4.3.3 (2024-02-29)"
+}
