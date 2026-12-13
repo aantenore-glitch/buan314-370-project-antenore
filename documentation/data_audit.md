@@ -87,7 +87,7 @@ Pearson, pairwise complete, on every column stored as numbers plus the binary ta
 | apr_severity_of_illness_code | 0.242 | total_costs | 0.214 |
 | major_extreme_severity | 0.230 | operating_certificate_number | 0.068 |
 
-**None of these is usable as an at-admission predictor.** `total_costs`, `length_of_stay` and the severity code are only known at or after discharge (the severity code *is* the target), and the certificate number is an ID. The at-admission predictors in the problem statement (race/ethnicity, payer, admission type, age, facility) are categorical and need a different association measure (e.g. group means, Cramér's V, or model-based importance) in Milestone 3.
+**None of these is usable as an at-admission predictor.** `total_costs`, `length_of_stay` and the severity code are only known at or after discharge (the severity code *is* the target), and the certificate number is an ID. The at-admission predictors in the problem statement (race/ethnicity, payer, admission type, age, facility) are categorical and need a different association measure; see the group means, η² and Cramér's V in the scorecard section below.
 
 ## Other checks
 
@@ -97,26 +97,48 @@ Pearson, pairwise complete, on every column stored as numbers plus the binary ta
 - **Race/ethnicity:** `race` has only four values and "Other Race" is 34.6% of rows, of which 32,843 are Spanish/Hispanic. A combined race/ethnicity variable (e.g. Hispanic any race, non-Hispanic Black, non-Hispanic White, other/multi, unknown) is needed. Ethnicity is "Unknown" for 10.9%.
 - **Gender:** 39 "M" and 9 "U" on obstetric discharges — likely coding issues; flag, don't drop silently.
 - **Payer:** Medicaid is the primary payer for 49.9% of rows.
-- **Total charges:** median $27,885, mean $32,690, max $6,355,293 — strongly right-skewed; model `log(total_charges)`.
+- **Total charges:** median $27,885, mean $32,690, max $6,355,293 — strongly right-skewed. Per the course rules the Part 8 regression uses raw `total_charges` (no log transform).
 - **Length of stay:** median 2 days, mean 2.69, max 120 (top-coded).
 - **Region shares (MDC 14, rough):** Medicaid share ranges from 15.0% (Southern Tier) to 57.3% (NYC); share not "non-Hispanic White" ranges from 24.2% (Southern Tier) to 71.7% (NYC). These rough shares count Unknown ethnicity as not non-Hispanic White; refine in wrangling.
 
-## Viability Scorecard (completed)
+## Viability Scorecard (completed — course criteria)
 
-> Criteria drafted for this project (see the note in `proposal.md`); swap in the course's official 11 points if they differ.
+Evidence is for the delivery scope (N = 190,312) unless noted. Association figures come from `scripts/02b_admission_associations.R` (read-only), saved in `output/tables/delivery_admission_associations.csv` and `delivery_group_means.csv`.
 
 | # | Criterion | Rating | Evidence |
 |---|---|---|---|
-| 1 | Access and provenance | **Pass** | Public NYSDOH Health Data NY dataset `5dtw-tffi`; exact API URL, timestamp, size and SHA-256 recorded; scripted download (`01_download_data.R`). |
-| 2 | Size and storage | **Concern** | 91.8 MB CSV loads in R in seconds, but exceeds GitHub's 50 MB guidance → gitignored and reproduced by script; checksum may change if NYSDOH revises the source. |
-| 3 | Sample size | **Pass** | 221,014 rows; 190,312 deliveries; smallest main race group (Multi-racial) 3,373 rows; 165 facilities across 8 regions. |
-| 4 | Regression target | **Pass** | `total_charges` 0% missing, 214,712 distinct values; stored as text with commas (easy parse); heavy right skew (max $6.36M) → log transform. |
-| 5 | Classification target | **Concern** | Major/Extreme derivable from `apr_severity_of_illness`; 11.9% positive among deliveries (22,569 cases) — enough events, but imbalanced: use stratified splits, class weights, and PR-AUC/recall, not accuracy. 476 missing (invalid-DRG rows, outside delivery scope). |
-| 6 | Predictor coverage | **Concern** | Present: race, ethnicity, primary, secondary and tertiary payer, admission type, age group (4 bands only), facility ID/name, county, region, ED indicator. Missing: facility characteristics (bed size, teaching status, NICU level) — need an external facility file joined on `permanent_facility_id`; race must be combined with ethnicity ("Other Race" = 34.6%). |
-| 7 | Missingness | **Pass** | Core fields ≤ 4.4% missing (procedure 4.4%, zip 2.6%, region 1.5%, severity 0.2%); secondary/tertiary payer 70%/90% missing is structural (no second payer); `birth_weight` 100% empty → drop. |
-| 8 | Scope fit | **Concern** | MDC 14 ≠ deliveries: 30,702 non-delivery stays must be filtered out (keep APR DRG 540/541/542/560 → 190,312 rows). After filtering, only 341 rows lack region. |
-| 9 | Leakage and timing | **Concern** | Strongest correlates (`total_costs`, `length_of_stay`, severity code, risk of mortality, DRG/procedure incl. C-section, disposition) are only known after admission → must be excluded from the at-admission models; expect modest accuracy from admission-time fields. |
-| 10 | Data quality | **Pass** | 11 exact duplicates (plausibly distinct patients); LOS top-coded "120 +" (5 rows); 48 non-female gender codes; charges stored as text — all small and documented, fixable in wrangling. |
-| 11 | Prescriptive feasibility | **Concern** | Regions (8), facility Medicaid share and women-of-color share are all computable to define the 60% constraint and region-level risk. Not in the data: intervention cost and effectiveness (complications avoided per $) → must come from literature or stated assumptions, with sensitivity analysis. |
+| 1 | Access | **Pass** | Public Socrata API on Health Data NY with no login or key; one scripted request (`01_download_data.R`) fetched all 221,014 MDC 14 rows in about 3 minutes. |
+| 2 | License | **Concern** | Dataset metadata gives the license as "See Terms of Use" (Health Data NY terms), not a named open license; attribution is to the New York State Department of Health. Fine for coursework, but the terms text still needs to be read and quoted in `data_provenance.md`. |
+| 3 | Relevance | **Pass** | Every variable the three problem statements need is present for 2022 NY deliveries: `total_charges`, `length_of_stay`, APR severity, race, ethnicity, primary payer, admission type, facility and hospital service area. |
+| 4 | Granularity | **Pass** | One row per discharge (metadata "Granularity: Discharge"), so it can be summarised by patient group, facility (125 facilities with deliveries) or region (8 service areas). Limits: age comes in 4 bands only, zip is 3 digits, and 341 deliveries have facility and region redacted. |
+| 5 | Size | **Concern** | 190,312 delivery rows is plenty, and the file loads in R in seconds. The raw CSV is 91.8 MB, over the 50 MB GitHub limit, so it is gitignored and rebuilt by script (SHA-256 recorded). |
+| 6 | Variable mix | **Concern** | Two continuous outcomes (charges, LOS), one binary target and nine categorical admission-time predictors. No facility characteristics (bed size, teaching status, NICU level) beyond ID, county and region, so "facility characteristics" in the predictive statement means facility ID and region unless an external file is joined. |
+| 7 | Correlation | **Concern** | Admission-time predictors are only weakly to moderately associated with the targets (table below). Facility explains 31.7% of charge variance (η²) and region 16.3%; patient-level fields explain 0.5–3.0% each. Cramér's V with Major/Extreme severity is 0.19 for facility and ≤ 0.10 for everything else. The strong correlates (`total_costs` r = 0.84, LOS r = 0.67 with charges) are only known after admission, so they can't be predictors. Expect a modest R², driven mostly by facility. |
+| 8 | Documentation | **Pass** | All 33 columns have field descriptions in the dataset metadata. NYSDOH also publishes an official *SPARCS De-Identified Data Dictionary 2022* and *Overview 2022* (PDFs attached to the dataset), to be saved to the repo so no field is left UNVERIFIED. |
+| 9 | Provenance | **Pass** | Exact API URL, download timestamps, size (96,223,390 bytes), SHA-256 and row/column counts are recorded in `data_provenance.md` and `data/raw/ny_sparcs_2022_maternal_metadata.json`. The raw file is read-only. |
+| 10 | Privacy and ethics | **Concern** | NYSDOH states the file has no HIPAA PHI. Abortion and small-cell records have facility, region and zip redacted (341 deliveries). Still sensitive: race/ethnicity of patients, 1,181 deliveries to patients aged 0–17, and an allocation decision based on race could entrench bias if "Other Race" (34% of deliveries) and Unknown ethnicity (10.9%) are handled carelessly. Report results at group level only, and never single out facility–patient cells smaller than 10. |
+| 11 | Room to grow | **Pass** | The same SPARCS de-identified file exists for earlier years (trend analysis), and facility IDs allow joins to NYSDOH facility, quality and maternity-level data to add facility characteristics and intervention-cost assumptions. |
 
-**Overall: viable — 5 Pass, 6 Concern, 0 Fail.** All concerns have a planned mitigation; none blocks Milestone 3.
+**Overall: viable — 6 Pass, 5 Concern, 0 Fail.**
+
+### Admission-time predictors vs. both targets (deliveries, N = 190,312)
+
+η² = share of variance in raw `total_charges` explained by the group means. Charge and severity ranges exclude groups with fewer than 100 deliveries.
+
+| Predictor | Levels | η² (charges) | Group-mean charges, min–max | Gap | Cramér's V (Major/Extreme) | Major/Extreme rate, min–max |
+|---|---|---|---|---|---|---|
+| Race/ethnicity (combined, provisional) | 6 | 0.020 | $28,309 – $37,948 | $9,639 | 0.090 | 8.9% – 17.1% |
+| Race | 4 | 0.022 | $28,588 – $36,773 | $8,186 | 0.089 | 9.2% – 17.0% |
+| Ethnicity | 4 | 0.005 | $31,275 – $37,948 | $6,673 | 0.043 | 11.0% – 14.5% |
+| Primary payer | 9 | 0.015 | $17,781 – $36,341 | $18,560 | 0.032 | 6.2% – 16.9% |
+| Type of admission | 6 | 0.027 | $27,174 – $41,392 | $14,218 | 0.055 | 10.1% – 14.5% |
+| Age group | 4 | 0.010 | $27,800 – $72,047 | $44,247 | 0.030 | 11.0% – 36.1% |
+| Hospital service area | 9 (incl. redacted) | 0.163 | $11,548 – $39,899 | $28,351 | 0.096 | 6.3% – 14.1% (named regions); redacted rows 26.7% |
+| ED indicator | 2 | 0.030 | $29,833 – $40,472 | $10,639 | 0.034 | 11.2% – 13.8% |
+| Facility | 126 (incl. redacted) | 0.317 | $5,716 – $109,741 | $104,025 | 0.192 | 2.4% – 28.3% |
+
+Key group differences:
+- **Race/ethnicity:** Non-Hispanic Black deliveries average $36,940 with a 17.1% Major/Extreme rate, against $28,309 and 8.9% for Non-Hispanic White.
+- **Payer:** Medicaid deliveries average $32,239 (12.4% Major/Extreme) and private insurance $36,341 (12.0%).
+- **Age:** 50–69 (n = 133) averages $72,047 with 36.1% Major/Extreme.
+- **Region:** New York City averages $39,899 with 14.1% Major/Extreme, the highest of the named regions; Long Island is next ($38,078, 13.9%). Southern Tier is lowest ($11,548, 6.3%). The 341 redacted-region deliveries have a 26.7% Major/Extreme rate.

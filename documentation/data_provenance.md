@@ -26,3 +26,23 @@
 **GitHub note.** At 91.8 MB the CSV is over GitHub's 50 MB guidance, so it is listed in `.gitignore` and not committed. Run `Rscript scripts/01_download_data.R` from the repository root to reproduce it, then compare its SHA-256 with the value above (the source can be revised by NYSDOH, which would change the checksum).
 
 **Integrity.** The raw file is set read-only after download and is never edited; the script refuses to overwrite an existing copy.
+
+## Field definitions and documentation (to fetch)
+
+We will fetch NYSDOH's official field definitions and save them under `documentation/reference/`, so every variable used in this project is defined from the source and **nothing is marked UNVERIFIED**:
+
+| Document | Where | Status |
+|---|---|---|
+| *NYSDOH SPARCS De-Identified Data Dictionary 2022* (PDF) | Attachment on https://health.data.ny.gov/d/5dtw-tffi | To fetch |
+| *NYSDOH SPARCS De-Identified Overview 2022* (PDF) | Attachment on the same dataset page | To fetch |
+| Column descriptions (33 of 33 fields) | Dataset metadata, `https://health.data.ny.gov/api/views/5dtw-tffi.json` | Available; to save as a dated copy |
+| Health Data NY Terms of Use (dataset license reads "See Terms of Use") | Health Data NY site | To fetch and quote |
+
+Until then, the codebook should mark any definition not taken from these documents as **UNVERIFIED**.
+
+Facts already confirmed from the dataset metadata (checked 2026-12-13):
+- Publisher: New York State Department of Health, Office of Health Services Quality and Analytics.
+- Granularity: one row per discharge.
+- The file contains no HIPAA protected health information.
+- Abortion records have facility name, PFI, health service area, county and operating certificate redacted.
+- The 3-digit zip is blank when the zip's population is under 20,000, when a cell is smaller than 10, or for abortion records.

@@ -1,0 +1,45 @@
+"predictor","level","n","mean_charges","major_extreme_rate"
+"race_ethnicity","Hispanic (any race)",37380,35930,0.1454
+"race_ethnicity","Multi-ethnic",288,37948,0.1424
+"race_ethnicity","Non-Hispanic Black",20401,36940,0.1707
+"race_ethnicity","Non-Hispanic Other/Multi-racial",28723,35808,0.1281
+"race_ethnicity","Non-Hispanic White",82864,28309,0.0888
+"race_ethnicity","Unknown ethnicity",20656,33586,0.1245
+"race","Black/African American",26620,36773,0.1703
+"race","Multi-racial",2892,30870,0.1404
+"race","Other Race",65409,36394,0.1351
+"race","White",95391,28588,0.0922
+"ethnicity","Multi-ethnic",288,37948,0.1424
+"ethnicity","Not Span/Hispanic",131988,31275,0.11
+"ethnicity","Spanish/Hispanic",37380,35930,0.1454
+"ethnicity","Unknown",20656,33586,0.1245
+"payment_typology_1","Blue Cross/Blue Shield",37958,29768,0.1061
+"payment_typology_1","Department of Corrections",8,105330,0.375
+"payment_typology_1","Federal/State/Local/VA",2163,17781,0.0615
+"payment_typology_1","Managed Care, Unspecified",2720,20704,0.1294
+"payment_typology_1","Medicaid",92982,32239,0.1235
+"payment_typology_1","Medicare",1258,28417,0.1685
+"payment_typology_1","Miscellaneous/Other",642,26045,0.081
+"payment_typology_1","Private Health Insurance",51610,36341,0.1202
+"payment_typology_1","Self-Pay",971,25248,0.105
+"type_of_admission","Elective",87990,31227,0.1113
+"type_of_admission","Emergency",55593,38771,0.1449
+"type_of_admission","Newborn",14,30120,0.0714
+"type_of_admission","Not Available",147,41392,0.1361
+"type_of_admission","Trauma",39,44921,0.3077
+"type_of_admission","Urgent",46529,27174,0.1008
+"age_group","0 to 17",1181,27800,0.1524
+"age_group","18 to 29",76436,29448,0.1099
+"age_group","30 to 49",112562,34491,0.1239
+"age_group","50 to 69",133,72047,0.3609
+"hospital_service_area","(missing)",341,24733,0.2669
+"hospital_service_area","Capital/Adirond",11212,17351,0.0722
+"hospital_service_area","Central NY",11978,13757,0.0678
+"hospital_service_area","Finger Lakes",11225,12554,0.1099
+"hospital_service_area","Hudson Valley",19957,34614,0.081
+"hospital_service_area","Long Island",27750,38078,0.1389
+"hospital_service_area","New York City",92602,39899,0.141
+"hospital_service_area","Southern Tier",2318,11548,0.0626
+"hospital_service_area","Western NY",12929,15318,0.0736
+"emergency_department_indicator","N",143497,29833,0.1123
+"emergency_department_indicator","Y",46815,40472,0.1379
