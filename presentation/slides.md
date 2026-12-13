@@ -10,6 +10,12 @@ style: |
   h2 { color: #0e3d7e; }
   table { font-size: 20px; }
   .small { font-size: 18px; color: #555b63; }
+  section.split { font-size: 21px; padding: 50px 40px 50px 50px; }
+  section.split h2 { font-size: 30px; }
+  section.split table { font-size: 15px; }
+  section.dense { padding-top: 40px; }
+  section.dense table { font-size: 15px; }
+  section.dense table th, section.dense table td { padding: 2px 12px; }
 ---
 
 <!-- Timing: 10 slides, about 8 to 10 minutes. Every number on these slides is taken from output/tables/ or documentation/model_notes.md. -->
@@ -61,7 +67,8 @@ Speaker notes (0:45–1:45):
 | Non-Hispanic Other/Multi | 29,766 | $36,164 | $32,092 | 12.79% |
 | Unknown ethnicity | 21,353 | $33,998 | $28,680 | 12.47% |
 
-![w:520](../output/figures/fig03_severity_by_race_ethnicity.png)
+<!-- _class: split -->
+![bg right:46% fit](../output/figures/fig03_severity_by_race_ethnicity.png)
 
 <!--
 Speaker notes (1:45–2:45):
@@ -83,7 +90,8 @@ Speaker notes (1:45–2:45):
 **Within Medicaid:** Black 16.7% vs White 7.81% Major/Extreme
 **Within Private:** Black 18.05% vs White 9.51%
 
-![w:560](../output/figures/fig09_severity_race_by_payer.png)
+<!-- _class: split -->
+![bg right:46% fit](../output/figures/fig09_severity_race_by_payer.png)
 
 <!--
 Speaker notes (2:45–3:30):
@@ -102,7 +110,8 @@ Speaker notes (2:45–3:30):
 - **Cesarean vs vaginal:** $44,450 vs $26,746 mean charges
   - post-admission, so descriptive only
 
-![w:600](../output/figures/fig05_regional_variation.png)
+<!-- _class: split -->
+![bg right:46% fit](../output/figures/fig05_regional_variation.png)
 
 <!--
 Speaker notes (3:30–4:15):
@@ -144,7 +153,8 @@ Speaker notes (4:15–5:15):
 | Black — severity | 8.23 pp | 6.19 pp | **75%** |
 | Hispanic — charges | $8,169 | $3,440 | 42% |
 
-![w:640](../output/figures/fig14_model_coefficients_race_payer.png)
+<!-- _class: split -->
+![bg right:46% fit](../output/figures/fig14_model_coefficients_race_payer.png)
 
 <!--
 Speaker notes (5:15–6:00):
@@ -167,7 +177,8 @@ Speaker notes (5:15–6:00):
 - **The 62 deliveries over $500k:** 0.03% of rows but 22.5% of the residual sum of squares
   - dropping them barely moves the coefficients (Black: $5,779 → $5,751)
 
-![w:480](../output/figures/fig13_m2a_fitted_probabilities.png)
+<!-- _class: split -->
+![bg right:46% fit](../output/figures/fig13_m2a_fitted_probabilities.png)
 
 <!--
 Speaker notes (6:00–7:00):
@@ -178,6 +189,8 @@ Speaker notes (6:00–7:00):
 -->
 
 ---
+
+<!-- _class: dense -->
 
 ## Recommended $10M allocation
 

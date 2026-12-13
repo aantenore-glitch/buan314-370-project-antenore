@@ -19,7 +19,7 @@ It is written for the NY State Medicaid Health Equity Director.
 | Interactive website (GitHub Pages) | <https://aantenore-glitch.github.io/buan314-370-project-antenore/>, served from [`docs/index.html`](docs/index.html) |
 | Written report (PDF) | [`report/static/report.pdf`](report/static/report.pdf) |
 | Report source (Overleaf-ready) | [`report/static/report.tex`](report/static/report.tex) |
-| Slide deck (Marp Markdown) | [`presentation/slides.md`](presentation/slides.md) |
+| Slide deck (PDF, exported with Marp) | [`presentation/slides.pdf`](presentation/slides.pdf), from [`presentation/slides.md`](presentation/slides.md) |
 | Model notes | [`documentation/model_notes.md`](documentation/model_notes.md) |
 | Postmortem | [`documentation/postmortem.md`](documentation/postmortem.md) |
 | Repository | <https://github.com/aantenore-glitch/buan314-370-project-antenore> |
@@ -41,7 +41,7 @@ It is written for the NY State Medicaid Health Equity Director.
 | 9 | Website data and allocation simulator | `docs/index.html`, `output/tables/prescriptive_region_priority_volume.csv` | `06_build_web_data.R` |
 | 10 | Report assets: generated number macros, LaTeX tables, figures | `report/static/numbers.tex`, `report/static/tables/`, `report/static/figures/` | `07_build_report_assets.R` |
 | 11 | Final report (14 pages) | `report/static/report.tex`, `report/static/report.pdf` | `pdflatex` |
-| 12 | Presentation (8–10 min, speaker notes) | `presentation/slides.md` | written; numbers from `output/tables/` |
+| 12 | Presentation (8–10 min, speaker notes) | `presentation/slides.md`, `presentation/slides.pdf` | written; numbers from `output/tables/`; PDF exported with Marp CLI |
 | 13 | Postmortem | `documentation/postmortem.md` | written |
 | 14 | AI prompt log | `documentation/prompt_log.md` | written |
 
@@ -140,8 +140,10 @@ cd report/static && pdflatex report.tex && pdflatex report.tex
 `presentation/slides.md` is written for [Marp](https://marp.app/). Image paths point to `../output/figures/`. To export a PDF:
 
 ```bash
-npx @marp-team/marp-cli presentation/slides.md --pdf --allow-local-files
+npx @marp-team/marp-cli presentation/slides.md --pdf --allow-local-files -o presentation/slides.pdf
 ```
+
+If Marp cannot find Chrome, add `--browser-path /path/to/chrome`.
 
 ## Repository layout
 
