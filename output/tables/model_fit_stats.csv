@@ -1,0 +1,5 @@
+"model","outcome","n","parameters","r_squared","adj_r_squared","rmse","f_statistic","f_p_value"
+"M1a_ols_charges","total_charges",197979,23,0.16969,0.16959,25127.3575,1838.86,0
+"M1b_ols_charges_facility","total_charges",197979,140,0.31436,0.31388,22833.4926,652.58,0
+"M2a_lpm_severity","major_extreme_severity",197979,23,0.01639,0.01628,0.3213,149.97,0
+"M2b_lpm_severity_facility","major_extreme_severity",197979,140,0.04208,0.04141,0.3171,62.52,0

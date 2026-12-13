@@ -1,0 +1,63 @@
+"row","facility_id","region","race_ethnicity","payer","los_days","severity_level","delivery_method","total_charges","fitted","residual","std_residual","cooks_distance"
+96119,"001139","Hudson Valley","Unknown ethnicity","Medicaid",67,"Extreme","Vaginal",1468493.91,35948.12,1432545.79,57.011,0.01486
+119056,"001740","New York City","Non-Hispanic White","Private",120,"Moderate","Cesarean",1138442.23,37577.79,1100864.44,43.81,0.003662
+63868,"001139","Hudson Valley","Unknown ethnicity","Medicaid",48,"Extreme","Cesarean",1123996.05,35948.12,1088047.93,43.301,0.008573
+186756,"001139","Hudson Valley","Non-Hispanic White","Private",58,"Minor","Cesarean",1015087.66,38323.49,976764.17,38.872,0.005081
+175320,"001456","New York City","Unknown ethnicity","Private",81,"Major","Cesarean",994713.22,41253.33,953459.89,37.944,0.004491
+193470,"003058","New York City","Hispanic (any race)","Medicaid",69,"Major","Cesarean",949121.32,41995.68,907125.64,36.1,0.002534
+190687,"001456","New York City","Non-Hispanic White","Medicaid",78,"Extreme","Vaginal",945246.01,39195.36,906050.65,36.057,0.002563
+57679,"000541","Long Island","Unknown ethnicity","Self-pay or other",24,"Extreme","Cesarean",915337.81,40695.96,874641.85,34.819,0.03778
+75735,"000245","Long Island","Non-Hispanic Black","Medicare",57,"Extreme","Cesarean",902601.65,47591.76,855009.89,34.04,0.04378
+139400,"001464","New York City","Hispanic (any race)","Medicaid",70,"Extreme","Cesarean",887148.52,41995.68,845152.84,33.634,0.0022
+120485,"001169","New York City","Non-Hispanic Other/Multi","Private",32,"Extreme","Cesarean",838291.9,44466.03,793825.87,31.591,0.00234
+13849,"001464","New York City","Unknown ethnicity","Private",69,"Major","Cesarean",837789.45,42737.51,795051.94,31.64,0.002903
+85865,"001456","New York City","Hispanic (any race)","Medicaid",33,"Extreme","Cesarean",829956.06,40511.5,789444.56,31.417,0.002074
+82586,"001139","Hudson Valley","Non-Hispanic Black","Medicaid",46,"Major","Cesarean",829773.43,41885.35,787888.08,31.356,0.005093
+103449,"001464","New York City","Non-Hispanic White","Medicaid",68,"Major","Cesarean",826951.84,38057.82,788894.02,31.395,0.002128
+86854,"001463","New York City","Non-Hispanic Other/Multi","Medicaid",19,"Major","Vaginal",792319.88,39627.64,752692.24,29.954,0.002288
+131674,"001139","Hudson Valley","Non-Hispanic Black","Private",40,"Moderate","Cesarean",735357.66,44102.02,691255.64,27.51,0.003943
+109488,"001464","New York City","Non-Hispanic White","Private",57,"Major","Cesarean",718967.88,42896.21,676071.67,26.905,0.001206
+12470,"001456","New York City","Unknown ethnicity","Private",62,"Major","Cesarean",706624.62,41253.33,665371.29,26.479,0.002187
+17192,"001464","New York City","Unknown ethnicity","Private",57,"Extreme","Cesarean",699308.78,40115.79,659192.99,26.234,0.002401
+54729,"001463","New York City","Non-Hispanic White","Medicaid",40,"Major","Vaginal",698729.31,36573.64,662155.67,26.351,0.001431
+183365,"001450","New York City","Non-Hispanic White","Private",61,"Major","Cesarean",691700.73,42896.21,648804.52,25.82,0.001111
+19089,"001139","Hudson Valley","Non-Hispanic White","Medicaid",16,"Extreme","Cesarean",680468.35,33485.1,646983.25,25.748,0.002544
+14209,"000541","Long Island","Non-Hispanic White","Private",59,"Major","Cesarean",674567.17,41358.73,633208.44,25.199,0.001866
+75620,"000245","Long Island","Non-Hispanic White","Private",81,"Major","Cesarean",674047.63,36040.31,638007.32,25.39,0.001745
+2703,"001464","New York City","Non-Hispanic White","Private",56,"Major","Cesarean",673716.14,40274.49,633441.65,25.208,0.001448
+34285,"001464","New York City","Unknown ethnicity","Private",53,"Major","Cesarean",669224.1,42737.51,626486.59,24.932,0.001802
+82966,"001466","New York City","Non-Hispanic Other/Multi","Medicaid",53,"Moderate","Cesarean",648801.73,42249.37,606552.36,24.138,0.001427
+69143,"001458","New York City","Hispanic (any race)","Private",19,"Extreme","Vaginal",634398.6,42728.16,591670.44,23.546,0.001352
+10478,"001456","New York City","Non-Hispanic White","Private",25,"Extreme","Vaginal",631615.39,41412.03,590203.36,23.488,0.0008039
+34371,"001464","New York City","Hispanic (any race)","Medicaid",51,"Major","Vaginal",614831.88,39373.96,575457.92,22.901,0.000964
+108906,"001464","New York City","Unknown ethnicity","Private",43,"Major","Cesarean",612516.99,42737.51,569779.48,22.675,0.001491
+177486,"001139","Hudson Valley","Hispanic (any race)","Medicaid",15,"Extreme","Cesarean",609163.15,37422.95,571740.2,22.753,0.002039
+13284,"003058","New York City","Hispanic (any race)","Medicaid",46,"Moderate","Vaginal",604942.25,41995.68,562946.57,22.403,0.0009759
+160367,"001458","New York City","Non-Hispanic White","Medicaid",48,"Moderate","Cesarean",602477.05,40679.55,561797.5,22.357,0.00106
+167436,"003975","New York City","Hispanic (any race)","Medicaid",47,"Moderate","Cesarean",591796.76,41995.68,549801.08,21.88,0.0009309
+49843,"000245","Long Island","Non-Hispanic White","Private",73,"Major","Vaginal",591733.93,36040.31,555693.62,22.114,0.001324
+186772,"001139","Hudson Valley","Unknown ethnicity","Medicaid",28,"Moderate","Vaginal",585431.62,35948.12,549483.5,21.868,0.002187
+190618,"000413","Finger Lakes","Non-Hispanic White","Private",45,"Extreme","Cesarean",584072.3,12486.03,571586.27,22.747,0.00226
+82558,"001139","Hudson Valley","Unknown ethnicity","Self-pay or other",9,"Extreme","Cesarean",573724.44,35039,538685.44,21.445,0.01436
+114845,"001139","Hudson Valley","Non-Hispanic White","Medicaid",32,"Major","Cesarean",572487.66,33485.1,539002.56,21.451,0.001766
+131652,"001139","Hudson Valley","Non-Hispanic White","Private",24,"Extreme","Cesarean",570397.56,30383.34,540014.22,21.491,0.001765
+37570,"001456","New York City","Non-Hispanic White","Private",43,"Major","Cesarean",563025.68,41412.03,521613.65,20.758,0.0006279
+74688,"003058","New York City","Non-Hispanic Black","Private",43,"Major","Cesarean",558691.75,46053.02,512638.73,20.401,0.001546
+180207,"003058","New York City","Non-Hispanic Black","Medicaid",19,"Extreme","Cesarean",551571.88,44973.9,506597.98,20.161,0.001258
+22377,"001466","New York City","Hispanic (any race)","Medicare",50,"Extreme","Cesarean",546236.3,47288.57,498947.73,19.864,0.01387
+112932,"003058","New York City","Non-Hispanic Other/Multi","Private",24,"Extreme","Cesarean",545737.25,44466.03,501271.22,19.949,0.0009329
+98813,"000245","Long Island","Hispanic (any race)","Medicaid",7,"Extreme","Cesarean",540485.34,35139.78,505345.56,20.111,0.001462
+82580,"001139","Hudson Valley","Non-Hispanic White","Medicaid",26,"Moderate","Cesarean",535543.6,36106.82,499436.78,19.876,0.001534
+73562,"001464","New York City","Unknown ethnicity","Private",32,"Major","Cesarean",535337.69,42737.51,492600.18,19.604,0.001114
+127773,"000245","Long Island","Non-Hispanic White","Private",61,"Minor","Cesarean",534878.92,36040.31,498838.61,19.852,0.001067
+37255,"001466","New York City","Non-Hispanic Black","Medicaid",49,"Moderate","Cesarean",534700.89,43836.35,490864.54,19.535,0.001162
+8554,"001463","New York City","Hispanic (any race)","Medicaid",42,"Minor","Cesarean",534034.68,40511.5,493523.18,19.64,0.0008106
+28653,"001305","New York City","Unknown ethnicity","Medicaid",41,"Extreme","Cesarean",531171.13,35202.43,495968.7,19.738,0.001418
+114445,"001630","New York City","Non-Hispanic White","Other government",15,"Extreme","Cesarean",529585.49,39832.02,489753.47,19.495,0.008368
+182337,"001456","New York City","Non-Hispanic Other/Multi","Private",43,"Moderate","Cesarean",528774.96,42981.85,485793.11,19.333,0.0008533
+9685,"001466","New York City","Hispanic (any race)","Private",46,"Major","Cesarean",522934.04,44212.35,478721.69,19.051,0.0008503
+33550,"001139","Hudson Valley","Non-Hispanic Black","Medicaid",28,"Major","Cesarean",521985.66,41885.35,480100.31,19.107,0.001891
+161373,"001630","New York City","Non-Hispanic Black","Private",44,"Moderate","Cesarean",518695.06,47190.56,471504.5,18.764,0.001102
+180154,"001045","Hudson Valley","Hispanic (any race)","Medicaid",52,"Major","Cesarean",515402.78,35938.77,479464.01,19.081,0.00137
+177537,"001139","Hudson Valley","Non-Hispanic White","Private",25,"Major","Cesarean",510949.71,38323.49,472626.22,18.809,0.00119
+42992,"000924","Long Island","Non-Hispanic Black","Medicaid",13,"Extreme","Cesarean",504888.98,76388.32,428500.66,17.116,0.09568

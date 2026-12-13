@@ -1,0 +1,15 @@
+"metric","value"
+"Residual mean",-4.40525e-13
+"Residual SD",25127.4
+"Residual skewness",10.8509
+"Max |standardized residual|",57.0111
+"Standardized residuals beyond +/-3 (count)",1988
+"Cook's distance > 4/n (count)",3871
+"Max Cook's distance",0.0956807
+"Max leverage",0.0102834
+"Deliveries with charges > $500k",62
+"> $500k: mean residual ($)",646887
+"> $500k: share of residual sum of squares (%)",22.5271
+"> $500k: count with Cook's distance > 4/n",62
+"> $500k: max Cook's distance",0.0956807
+"> $500k: share of all deliveries (%)",0.0313165

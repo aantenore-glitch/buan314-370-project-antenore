@@ -1,0 +1,26 @@
+"rank","row","facility_id","region","race_ethnicity","payer","total_charges","fitted","residual","std_residual","cooks_distance","leverage","over_500k"
+1,42992,"000924","Long Island","Non-Hispanic Black","Medicaid",504888.98,76388.32,428500.66,17.116,0.09568,0.007456,TRUE
+2,142384,"000541","Long Island","Non-Hispanic White","Private",470587.88,72826.46,397761.42,15.888,0.08196,0.007412,FALSE
+3,75735,"000245","Long Island","Non-Hispanic Black","Medicare",902601.65,47591.76,855009.89,34.04,0.04378,0.0008683,TRUE
+4,57679,"000541","Long Island","Unknown ethnicity","Self-pay or other",915337.81,40695.96,874641.85,34.819,0.03778,0.0007163,TRUE
+5,123806,"000511","Long Island","Non-Hispanic Other/Multi","Private",292487.48,72912.09,219575.39,8.771,0.02498,0.007414,FALSE
+6,69964,"000511","Long Island","Hispanic (any race)","Medicaid",280824.13,39395.79,241428.34,9.631,0.01992,0.004916,FALSE
+7,96119,"001139","Hudson Valley","Unknown ethnicity","Medicaid",1468493.91,35948.12,1432545.79,57.011,0.01486,0.0001052,TRUE
+8,82558,"001139","Hudson Valley","Unknown ethnicity","Self-pay or other",573724.44,35039,538685.44,21.445,0.01436,0.0007175,TRUE
+9,22377,"001466","New York City","Hispanic (any race)","Medicare",546236.3,47288.57,498947.73,19.864,0.01387,0.0008079,TRUE
+10,33959,"001464","New York City","Non-Hispanic Black","Private",235096.42,80142.47,154953.95,6.189,0.01242,0.007403,FALSE
+11,73050,"001450","New York City","Non-Hispanic White","Private",219172.38,44455.53,174716.85,6.97,0.01041,0.004906,FALSE
+12,96102,"001139","Hudson Valley","Non-Hispanic White","Self-pay or other",477468,37819.42,439648.58,17.502,0.009246,0.0006937,FALSE
+13,63868,"001139","Hudson Valley","Unknown ethnicity","Medicaid",1123996.05,35948.12,1088047.93,43.301,0.008573,0.0001052,TRUE
+14,114445,"001630","New York City","Non-Hispanic White","Other government",529585.49,39832.02,489753.47,19.495,0.008368,0.0005062,TRUE
+15,26316,"000541","Long Island","Non-Hispanic Other/Multi","Private",190857.1,44487.86,146369.24,5.839,0.007339,0.004926,FALSE
+16,159485,"000218","Western NY","Non-Hispanic White","Private",162123.5,20193.86,141929.64,5.662,0.006965,0.004972,FALSE
+17,22661,"003058","New York City","Hispanic (any race)","Other government",449555.65,40010.62,409545.03,16.302,0.005914,0.0005115,FALSE
+18,143964,"001458","New York City","Hispanic (any race)","Private",180805.25,75680.07,105125.18,4.199,0.005713,0.007397,FALSE
+19,82586,"001139","Hudson Valley","Non-Hispanic Black","Medicaid",829773.43,41885.35,787888.08,31.356,0.005093,0.0001191,TRUE
+20,186756,"001139","Hudson Valley","Non-Hispanic White","Private",1015087.66,38323.49,976764.17,38.872,0.005081,7.734e-05,TRUE
+21,119338,"000511","Long Island","Hispanic (any race)","Self-pay or other",156842.77,43730.11,113112.66,4.514,0.004928,0.005533,FALSE
+22,175320,"001456","New York City","Unknown ethnicity","Private",994713.22,41253.33,953459.89,37.944,0.004491,7.174e-05,TRUE
+23,42736,"000541","Long Island","Non-Hispanic Black","Other government",378837.77,44073.07,334764.7,13.326,0.00426,0.0005515,FALSE
+24,189021,"001633","New York City","Unknown ethnicity","Private",163453.84,74205.24,89248.6,3.565,0.00412,0.007402,FALSE
+25,131674,"001139","Hudson Valley","Non-Hispanic Black","Private",735357.66,44102.02,691255.64,27.51,0.003943,0.0001198,TRUE

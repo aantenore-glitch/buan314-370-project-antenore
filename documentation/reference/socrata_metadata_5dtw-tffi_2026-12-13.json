@@ -1,0 +1,2101 @@
+{
+  "id" : "5dtw-tffi",
+  "name" : "Hospital Inpatient Discharges (SPARCS De-Identified): 2022",
+  "assetType" : "dataset",
+  "attribution" : "New York State Department of Health",
+  "averageRating" : 0,
+  "category" : "Health",
+  "createdAt" : 1707852220,
+  "description" : "The Statewide Planning and Research Cooperative System (SPARCS) Inpatient De-identified File contains discharge level detail on patient characteristics, diagnoses, treatments, services, and charges. \n\nThis data file contains basic record level detail for the discharge. The de-identified data file does not contain data that is protected health information (PHI) under HIPAA. The health information is not individually identifiable; all data elements considered identifiable have been redacted. For example, the direct identifiers regarding a date have the day and month portion of the date removed.\n\nFor more information visit: <a href=https://www.health.ny.gov/statistics/sparcs/>https://www.health.ny.gov/statistics/sparcs/</a>",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 4232,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "SEE_TERMS_OF_USE",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 40420171,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1707920898,
+  "publicationGroup" : 19454245,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1725998845,
+  "tableId" : 19454245,
+  "totalTimesRated" : 0,
+  "viewCount" : 36183,
+  "viewLastModified" : 1743532445,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1707921942,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 6169875,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1707921942,
+    "targetAudience" : "public",
+    "workflowId" : 1966,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1707921942,
+      "failureCount" : 0,
+      "startedAt" : 1707921942,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a9xd-f5um",
+      "displayName" : "R. Staniek"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 589452725,
+    "name" : "Hospital Service Area",
+    "dataTypeName" : "text",
+    "description" : "A description of the Health Service Area (HSA) in which the hospital is located.",
+    "fieldName" : "hospital_service_area",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372213,
+    "width" : 206,
+    "cachedContents" : {
+      "non_null" : "2098043",
+      "largest" : "Western NY",
+      "null" : "5390",
+      "top" : [ {
+        "item" : "New York City",
+        "count" : "950967"
+      }, {
+        "item" : "Long Island",
+        "count" : "341279"
+      }, {
+        "item" : "Hudson Valley",
+        "count" : "232654"
+      }, {
+        "item" : "Western NY",
+        "count" : "140877"
+      }, {
+        "item" : "Capital/Adirond",
+        "count" : "136235"
+      }, {
+        "item" : "Central NY",
+        "count" : "134956"
+      }, {
+        "item" : "Finger Lakes",
+        "count" : "134596"
+      }, {
+        "item" : "Southern Tier",
+        "count" : "26479"
+      } ],
+      "smallest" : "Capital/Adirond",
+      "count" : "2103433",
+      "cardinality" : "8"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452736,
+    "name" : "Hospital County",
+    "dataTypeName" : "text",
+    "description" : "A description of the county in which the hospital is located. Blank for records with enhanced de-identification.",
+    "fieldName" : "hospital_county",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372223,
+    "width" : 198,
+    "cachedContents" : {
+      "non_null" : "2098043",
+      "largest" : "Yates",
+      "null" : "5390",
+      "top" : [ {
+        "item" : "Manhattan",
+        "count" : "370297"
+      }, {
+        "item" : "Kings",
+        "count" : "190952"
+      }, {
+        "item" : "Nassau",
+        "count" : "183939"
+      }, {
+        "item" : "Queens",
+        "count" : "177543"
+      }, {
+        "item" : "Bronx",
+        "count" : "161381"
+      }, {
+        "item" : "Suffolk",
+        "count" : "157340"
+      }, {
+        "item" : "Westchester",
+        "count" : "117136"
+      }, {
+        "item" : "Erie",
+        "count" : "109983"
+      }, {
+        "item" : "Monroe",
+        "count" : "101290"
+      }, {
+        "item" : "Onondaga",
+        "count" : "67017"
+      }, {
+        "item" : "Albany",
+        "count" : "58334"
+      }, {
+        "item" : "Richmond",
+        "count" : "50794"
+      }, {
+        "item" : "Dutchess",
+        "count" : "36199"
+      }, {
+        "item" : "Orange",
+        "count" : "35305"
+      }, {
+        "item" : "Rockland",
+        "count" : "30775"
+      }, {
+        "item" : "Broome",
+        "count" : "25262"
+      }, {
+        "item" : "Oneida",
+        "count" : "23472"
+      }, {
+        "item" : "Schenectady",
+        "count" : "14541"
+      }, {
+        "item" : "Warren",
+        "count" : "11962"
+      }, {
+        "item" : "Ontario",
+        "count" : "11199"
+      } ],
+      "smallest" : "Albany",
+      "count" : "2103433",
+      "cardinality" : "57"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452724,
+    "name" : "Operating Certificate Number",
+    "dataTypeName" : "text",
+    "description" : "The facility Operating Certificate Number  as assigned by NYS Department of Health. Blank for records with  enhanced de-identification.",
+    "fieldName" : "operating_certificate_number",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372212,
+    "cachedContents" : {
+      "non_null" : "2097472",
+      "largest" : "7004010",
+      "null" : "5961",
+      "top" : [ {
+        "item" : "7002054",
+        "count" : "127296"
+      }, {
+        "item" : "7002053",
+        "count" : "92767"
+      }, {
+        "item" : "7003004",
+        "count" : "81936"
+      }, {
+        "item" : "7000006",
+        "count" : "74331"
+      }, {
+        "item" : "7002024",
+        "count" : "58919"
+      }, {
+        "item" : "1401014",
+        "count" : "53314"
+      }, {
+        "item" : "2951001",
+        "count" : "52643"
+      }, {
+        "item" : "5151001",
+        "count" : "40407"
+      }, {
+        "item" : "2701005",
+        "count" : "39776"
+      }, {
+        "item" : "7002032",
+        "count" : "38924"
+      }, {
+        "item" : "7004003",
+        "count" : "36803"
+      }, {
+        "item" : "7001020",
+        "count" : "34581"
+      }, {
+        "item" : "0101000",
+        "count" : "34457"
+      }, {
+        "item" : "5957001",
+        "count" : "31732"
+      }, {
+        "item" : "7002017",
+        "count" : "30206"
+      }, {
+        "item" : "3301007",
+        "count" : "29028"
+      }, {
+        "item" : "7002001",
+        "count" : "27761"
+      }, {
+        "item" : "7003010",
+        "count" : "27590"
+      }, {
+        "item" : "2701003",
+        "count" : "26823"
+      }, {
+        "item" : "5154001",
+        "count" : "25612"
+      } ],
+      "smallest" : "0101000",
+      "count" : "2103433",
+      "cardinality" : "167"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 589452715,
+    "name" : "Permanent Facility Id",
+    "dataTypeName" : "text",
+    "description" : "Permanent Facility Identifier. Blank for records with  enhanced de-identification. ",
+    "fieldName" : "permanent_facility_id",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372203,
+    "cachedContents" : {
+      "non_null" : "2098043",
+      "largest" : "010355",
+      "null" : "5390",
+      "top" : [ {
+        "item" : "001456",
+        "count" : "50110"
+      }, {
+        "item" : "000541",
+        "count" : "48720"
+      }, {
+        "item" : "001464",
+        "count" : "44167"
+      }, {
+        "item" : "001458",
+        "count" : "43877"
+      }, {
+        "item" : "001463",
+        "count" : "43482"
+      }, {
+        "item" : "000413",
+        "count" : "39776"
+      }, {
+        "item" : "001630",
+        "count" : "39232"
+      }, {
+        "item" : "000511",
+        "count" : "35305"
+      }, {
+        "item" : "001169",
+        "count" : "35093"
+      }, {
+        "item" : "000245",
+        "count" : "34961"
+      }, {
+        "item" : "001305",
+        "count" : "34581"
+      }, {
+        "item" : "000001",
+        "count" : "34455"
+      }, {
+        "item" : "001450",
+        "count" : "30206"
+      }, {
+        "item" : "001740",
+        "count" : "29607"
+      }, {
+        "item" : "001306",
+        "count" : "29155"
+      }, {
+        "item" : "001438",
+        "count" : "27761"
+      }, {
+        "item" : "001637",
+        "count" : "27590"
+      }, {
+        "item" : "001304",
+        "count" : "27020"
+      }, {
+        "item" : "000411",
+        "count" : "26823"
+      }, {
+        "item" : "000925",
+        "count" : "25612"
+      } ],
+      "smallest" : "000001",
+      "count" : "2103433",
+      "cardinality" : "206"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 589452723,
+    "name" : "Facility Name",
+    "dataTypeName" : "text",
+    "description" : "The name of the facility where services were performed based on the Permanent Facility Identifier (PFI), as maintained by  the NYSDOH Division of Health Facility Planning. For records with enhanced  de-identification.",
+    "fieldName" : "facility_name",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372211,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "Wyoming County Community Hospital",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Mount Sinai Hospital",
+        "count" : "50110"
+      }, {
+        "item" : "North Shore University Hospital",
+        "count" : "48720"
+      }, {
+        "item" : "New York-Presbyterian Hospital - Columbia Presbyterian Center",
+        "count" : "44167"
+      }, {
+        "item" : "New York-Presbyterian Hospital - New York Weill Cornell Center",
+        "count" : "43877"
+      }, {
+        "item" : "NYU Langone Hospitals",
+        "count" : "43482"
+      }, {
+        "item" : "Strong Memorial Hospital",
+        "count" : "39776"
+      }, {
+        "item" : "Long Island Jewish Medical Center",
+        "count" : "39232"
+      }, {
+        "item" : "NYU Langone Hospital-Long Island",
+        "count" : "35305"
+      }, {
+        "item" : "Montefiore Medical Center - Henry & Lucy Moses Div",
+        "count" : "35093"
+      }, {
+        "item" : "Stony Brook University Hospital",
+        "count" : "34961"
+      }, {
+        "item" : "Maimonides Medical Center",
+        "count" : "34581"
+      }, {
+        "item" : "Albany Medical Center Hospital",
+        "count" : "34455"
+      }, {
+        "item" : "Lenox Hill Hospital",
+        "count" : "30206"
+      }, {
+        "item" : "Staten Island University Hosp-North",
+        "count" : "29607"
+      }, {
+        "item" : "New York - Presbyterian Brooklyn Methodist Hospital",
+        "count" : "29155"
+      }, {
+        "item" : "Bellevue Hospital Center",
+        "count" : "27761"
+      }, {
+        "item" : "New York - Presbyterian/Queens",
+        "count" : "27590"
+      }, {
+        "item" : "NYU Langone Hospital-Brooklyn",
+        "count" : "27020"
+      }, {
+        "item" : "Rochester General Hospital",
+        "count" : "26823"
+      }, {
+        "item" : "Good Samaritan Hospital Medical Center",
+        "count" : "25612"
+      } ],
+      "smallest" : "Adirondack Medical Center-Saranac Lake Site",
+      "count" : "2103433",
+      "cardinality" : "206"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452721,
+    "name" : "Age Group",
+    "dataTypeName" : "text",
+    "description" : "Age in years at time of discharge.",
+    "fieldName" : "age_group",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372209,
+    "width" : 155,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "70 or Older",
+      "null" : "0",
+      "top" : [ {
+        "item" : "70 or Older",
+        "count" : "644330"
+      }, {
+        "item" : "50 to 69",
+        "count" : "566245"
+      }, {
+        "item" : "30 to 49",
+        "count" : "404692"
+      }, {
+        "item" : "0 to 17",
+        "count" : "302312"
+      }, {
+        "item" : "18 to 29",
+        "count" : "185854"
+      } ],
+      "smallest" : "0 to 17",
+      "count" : "2103433",
+      "cardinality" : "5"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452717,
+    "name" : "Zip Code - 3 digits",
+    "dataTypeName" : "text",
+    "description" : "The first three digits of the patient's zip code.",
+    "fieldName" : "zip_code_3_digits",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372205,
+    "width" : 116,
+    "cachedContents" : {
+      "non_null" : "2062206",
+      "largest" : "OOS",
+      "null" : "41227",
+      "top" : [ {
+        "item" : "112",
+        "count" : "252771"
+      }, {
+        "item" : "104",
+        "count" : "199415"
+      }, {
+        "item" : "117",
+        "count" : "180238"
+      }, {
+        "item" : "100",
+        "count" : "144348"
+      }, {
+        "item" : "113",
+        "count" : "107692"
+      }, {
+        "item" : "114",
+        "count" : "84825"
+      }, {
+        "item" : "115",
+        "count" : "83693"
+      }, {
+        "item" : "OOS",
+        "count" : "61450"
+      }, {
+        "item" : "142",
+        "count" : "57262"
+      }, {
+        "item" : "109",
+        "count" : "56456"
+      }, {
+        "item" : "105",
+        "count" : "55657"
+      }, {
+        "item" : "103",
+        "count" : "54612"
+      }, {
+        "item" : "146",
+        "count" : "53772"
+      }, {
+        "item" : "125",
+        "count" : "42813"
+      }, {
+        "item" : "140",
+        "count" : "38225"
+      }, {
+        "item" : "130",
+        "count" : "34592"
+      }, {
+        "item" : "119",
+        "count" : "31402"
+      }, {
+        "item" : "145",
+        "count" : "29201"
+      }, {
+        "item" : "120",
+        "count" : "27946"
+      }, {
+        "item" : "144",
+        "count" : "27132"
+      } ],
+      "smallest" : "100",
+      "count" : "2103433",
+      "cardinality" : "50"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 589452735,
+    "name" : "Gender",
+    "dataTypeName" : "text",
+    "description" : "Patient gender.",
+    "fieldName" : "gender",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372222,
+    "width" : 126,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "U",
+      "null" : "0",
+      "top" : [ {
+        "item" : "F",
+        "count" : "1151016"
+      }, {
+        "item" : "M",
+        "count" : "952158"
+      }, {
+        "item" : "U",
+        "count" : "259"
+      } ],
+      "smallest" : "F",
+      "count" : "2103433",
+      "cardinality" : "3"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452719,
+    "name" : "Race",
+    "dataTypeName" : "text",
+    "description" : "Patient race.",
+    "fieldName" : "race",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372207,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "White",
+      "null" : "0",
+      "top" : [ {
+        "item" : "White",
+        "count" : "1123873"
+      }, {
+        "item" : "Other Race",
+        "count" : "567990"
+      }, {
+        "item" : "Black/African American",
+        "count" : "384195"
+      }, {
+        "item" : "Multi-racial",
+        "count" : "27375"
+      } ],
+      "smallest" : "Black/African American",
+      "count" : "2103433",
+      "cardinality" : "4"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452729,
+    "name" : "Ethnicity",
+    "dataTypeName" : "text",
+    "description" : "Patient ethnicity.",
+    "fieldName" : "ethnicity",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372217,
+    "width" : 206,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "Unknown",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Not Span/Hispanic",
+        "count" : "1531763"
+      }, {
+        "item" : "Spanish/Hispanic",
+        "count" : "326453"
+      }, {
+        "item" : "Unknown",
+        "count" : "240277"
+      }, {
+        "item" : "Multi-ethnic",
+        "count" : "4940"
+      } ],
+      "smallest" : "Multi-ethnic",
+      "count" : "2103433",
+      "cardinality" : "4"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452743,
+    "name" : "Length of Stay",
+    "dataTypeName" : "text",
+    "description" : "The total number of patient days at an acute level and/or other than acute care level (excluding leave of absence days).",
+    "fieldName" : "length_of_stay",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372230,
+    "width" : 178,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "99",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2",
+        "count" : "460710"
+      }, {
+        "item" : "1",
+        "count" : "377177"
+      }, {
+        "item" : "3",
+        "count" : "310554"
+      }, {
+        "item" : "4",
+        "count" : "199596"
+      }, {
+        "item" : "5",
+        "count" : "141226"
+      }, {
+        "item" : "6",
+        "count" : "105658"
+      }, {
+        "item" : "7",
+        "count" : "83739"
+      }, {
+        "item" : "8",
+        "count" : "63581"
+      }, {
+        "item" : "9",
+        "count" : "48862"
+      }, {
+        "item" : "10",
+        "count" : "39992"
+      }, {
+        "item" : "11",
+        "count" : "33210"
+      }, {
+        "item" : "12",
+        "count" : "27392"
+      }, {
+        "item" : "13",
+        "count" : "24738"
+      }, {
+        "item" : "14",
+        "count" : "22814"
+      }, {
+        "item" : "15",
+        "count" : "17897"
+      }, {
+        "item" : "16",
+        "count" : "14277"
+      }, {
+        "item" : "17",
+        "count" : "12314"
+      }, {
+        "item" : "18",
+        "count" : "10446"
+      }, {
+        "item" : "19",
+        "count" : "9346"
+      }, {
+        "item" : "20",
+        "count" : "8645"
+      } ],
+      "smallest" : "1",
+      "count" : "2103433",
+      "cardinality" : "120"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 589452744,
+    "name" : "Type of Admission",
+    "dataTypeName" : "text",
+    "description" : "A description of the manner in which the patient was admitted to the health care facility.",
+    "fieldName" : "type_of_admission",
+    "position" : 12,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372231,
+    "width" : 191,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "Urgent",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Emergency",
+        "count" : "1394328"
+      }, {
+        "item" : "Elective",
+        "count" : "356005"
+      }, {
+        "item" : "Newborn",
+        "count" : "198913"
+      }, {
+        "item" : "Urgent",
+        "count" : "145107"
+      }, {
+        "item" : "Trauma",
+        "count" : "7312"
+      }, {
+        "item" : "Not Available",
+        "count" : "1768"
+      } ],
+      "smallest" : "Elective",
+      "count" : "2103433",
+      "cardinality" : "6"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452714,
+    "name" : "Patient Disposition",
+    "dataTypeName" : "text",
+    "description" : "The patient's destination or status upon discharge.",
+    "fieldName" : "patient_disposition",
+    "position" : 13,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372202,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "Skilled Nursing Home",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Home or Self Care",
+        "count" : "1385615"
+      }, {
+        "item" : "Home w/ Home Health Services",
+        "count" : "280877"
+      }, {
+        "item" : "Skilled Nursing Home",
+        "count" : "194779"
+      }, {
+        "item" : "Expired",
+        "count" : "59406"
+      }, {
+        "item" : "Left Against Medical Advice",
+        "count" : "59172"
+      }, {
+        "item" : "Short-term Hospital",
+        "count" : "35353"
+      }, {
+        "item" : "Inpatient Rehabilitation Facility",
+        "count" : "34691"
+      }, {
+        "item" : "Hospice - Home",
+        "count" : "11700"
+      }, {
+        "item" : "Psychiatric Hospital or Unit of Hosp",
+        "count" : "9963"
+      }, {
+        "item" : "Hospice - Medical Facility",
+        "count" : "9441"
+      }, {
+        "item" : "Facility w/ Custodial/Supportive Care",
+        "count" : "6241"
+      }, {
+        "item" : "Another Type Not Listed",
+        "count" : "5063"
+      }, {
+        "item" : "Court/Law Enforcement",
+        "count" : "3613"
+      }, {
+        "item" : "Medicare Cert Long Term Care Hospital",
+        "count" : "2356"
+      }, {
+        "item" : "Cancer Center or Children's Hospital",
+        "count" : "1888"
+      }, {
+        "item" : "Hosp Basd Medicare Approved Swing Bed",
+        "count" : "1814"
+      }, {
+        "item" : "Medicaid Cert Nursing Facility",
+        "count" : "794"
+      }, {
+        "item" : "Federal Health Care Facility",
+        "count" : "499"
+      }, {
+        "item" : "Critical Access Hospital",
+        "count" : "168"
+      } ],
+      "smallest" : "Another Type Not Listed",
+      "count" : "2103433",
+      "cardinality" : "19"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452733,
+    "name" : "Discharge Year",
+    "dataTypeName" : "text",
+    "description" : "The year of discharge.",
+    "fieldName" : "discharge_year",
+    "position" : 14,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372220,
+    "width" : 176,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "2022",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2022",
+        "count" : "2103433"
+      } ],
+      "smallest" : "2022",
+      "count" : "2103433",
+      "cardinality" : "1"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 589452737,
+    "name" : "CCSR Diagnosis Code",
+    "dataTypeName" : "text",
+    "description" : "AHRQ Clinical Classification Software Refined (CCSR) Diagnosis Category Code.",
+    "fieldName" : "ccsr_diagnosis_code",
+    "position" : 15,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372224,
+    "width" : 196,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "XXX000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "PNL001",
+        "count" : "199559"
+      }, {
+        "item" : "INF002",
+        "count" : "140541"
+      }, {
+        "item" : "CIR019",
+        "count" : "59312"
+      }, {
+        "item" : "INF012",
+        "count" : "53151"
+      }, {
+        "item" : "END003",
+        "count" : "41375"
+      }, {
+        "item" : "PRG023",
+        "count" : "40674"
+      }, {
+        "item" : "MBD017",
+        "count" : "40031"
+      }, {
+        "item" : "MBD001",
+        "count" : "34985"
+      }, {
+        "item" : "CIR017",
+        "count" : "33350"
+      }, {
+        "item" : "MUS006",
+        "count" : "32206"
+      }, {
+        "item" : "CIR020",
+        "count" : "29733"
+      }, {
+        "item" : "MUS011",
+        "count" : "28227"
+      }, {
+        "item" : "CIR009",
+        "count" : "28217"
+      }, {
+        "item" : "GEN004",
+        "count" : "28041"
+      }, {
+        "item" : "RSP002",
+        "count" : "28035"
+      }, {
+        "item" : "SKN001",
+        "count" : "24980"
+      }, {
+        "item" : "GEN002",
+        "count" : "24917"
+      }, {
+        "item" : "CIR011",
+        "count" : "23967"
+      }, {
+        "item" : "PRG016",
+        "count" : "23319"
+      }, {
+        "item" : "PRG020",
+        "count" : "23160"
+      } ],
+      "smallest" : "BLD001",
+      "count" : "2103433",
+      "cardinality" : "480"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452713,
+    "name" : "CCSR Diagnosis Description",
+    "dataTypeName" : "text",
+    "description" : "AHRQ Clinical Classification Software Refined  (CCSR) Diagnosis Category Description.",
+    "fieldName" : "ccsr_diagnosis_description",
+    "position" : 16,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372201,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "Viral infection",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Liveborn",
+        "count" : "199559"
+      }, {
+        "item" : "Septicemia",
+        "count" : "140541"
+      }, {
+        "item" : "Heart failure",
+        "count" : "59312"
+      }, {
+        "item" : "COVID-19",
+        "count" : "53151"
+      }, {
+        "item" : "Diabetes mellitus with complication",
+        "count" : "41375"
+      }, {
+        "item" : "Complications specified during childbirth",
+        "count" : "40674"
+      }, {
+        "item" : "Alcohol-related disorders",
+        "count" : "40031"
+      }, {
+        "item" : "Schizophrenia spectrum and other psychotic disorders",
+        "count" : "34985"
+      }, {
+        "item" : "Cardiac dysrhythmias",
+        "count" : "33350"
+      }, {
+        "item" : "Osteoarthritis",
+        "count" : "32206"
+      }, {
+        "item" : "Cerebral infarction",
+        "count" : "29733"
+      }, {
+        "item" : "Spondylopathies/spondyloarthropathy (including infective)",
+        "count" : "28227"
+      }, {
+        "item" : "Acute myocardial infarction",
+        "count" : "28217"
+      }, {
+        "item" : "Urinary tract infections",
+        "count" : "28041"
+      }, {
+        "item" : "Pneumonia (except that caused by tuberculosis)",
+        "count" : "28035"
+      }, {
+        "item" : "Skin and subcutaneous tissue infections",
+        "count" : "24980"
+      }, {
+        "item" : "Acute and unspecified renal failure",
+        "count" : "24917"
+      }, {
+        "item" : "Coronary atherosclerosis and other heart disease",
+        "count" : "23967"
+      }, {
+        "item" : "Previous C-section",
+        "count" : "23319"
+      }, {
+        "item" : "Hypertension and hypertensive-related conditions complicating pregnancy; childbirth; and the puerperium",
+        "count" : "23160"
+      } ],
+      "smallest" : "Abdominal hernia",
+      "count" : "2103433",
+      "cardinality" : "480"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452730,
+    "name" : "CCSR Procedure Code",
+    "dataTypeName" : "text",
+    "description" : "AHRQ Clinical Classification Software Refined (CCSR) ICD-10 Procedure Category Code.",
+    "fieldName" : "ccsr_procedure_code",
+    "position" : 17,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372218,
+    "cachedContents" : {
+      "non_null" : "1520618",
+      "largest" : "URN012",
+      "null" : "582815",
+      "top" : [ {
+        "item" : "PGN002",
+        "count" : "115679"
+      }, {
+        "item" : "PGN003",
+        "count" : "66712"
+      }, {
+        "item" : "ADM010",
+        "count" : "62412"
+      }, {
+        "item" : "ADM021",
+        "count" : "50569"
+      }, {
+        "item" : "ESA004",
+        "count" : "47609"
+      }, {
+        "item" : "OTR004",
+        "count" : "45238"
+      }, {
+        "item" : "MRS001",
+        "count" : "39517"
+      }, {
+        "item" : "ADM001",
+        "count" : "36138"
+      }, {
+        "item" : "ADM015",
+        "count" : "35194"
+      }, {
+        "item" : "ADM019",
+        "count" : "32505"
+      }, {
+        "item" : "CAR024",
+        "count" : "32010"
+      }, {
+        "item" : "IMG008",
+        "count" : "25993"
+      }, {
+        "item" : "SUD001",
+        "count" : "25355"
+      }, {
+        "item" : "ESA003",
+        "count" : "23327"
+      }, {
+        "item" : "MAM005",
+        "count" : "23201"
+      }, {
+        "item" : "ESA001",
+        "count" : "21858"
+      }, {
+        "item" : "CAR004",
+        "count" : "21703"
+      }, {
+        "item" : "MST006",
+        "count" : "21432"
+      }, {
+        "item" : "ADM017",
+        "count" : "21025"
+      }, {
+        "item" : "MAM011",
+        "count" : "20800"
+      } ],
+      "smallest" : "ADM001",
+      "count" : "2103433",
+      "cardinality" : "321"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452739,
+    "name" : "CCSR Procedure Description",
+    "dataTypeName" : "text",
+    "description" : "AHRQ Clinical Classification Software Refined  (CCSR) ICD-10 Procedure Category Description.",
+    "fieldName" : "ccsr_procedure_description",
+    "position" : 18,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372226,
+    "cachedContents" : {
+      "non_null" : "1520618",
+      "largest" : "VULVAR LACERATION REPAIR",
+      "null" : "582815",
+      "top" : [ {
+        "item" : "SPONTANEOUS VAGINAL DELIVERY",
+        "count" : "115679"
+      }, {
+        "item" : "CESAREAN SECTION",
+        "count" : "66712"
+      }, {
+        "item" : "VACCINATIONS",
+        "count" : "62412"
+      }, {
+        "item" : "ADMINISTRATION OF THERAPEUTIC SUBSTANCES, NEC",
+        "count" : "50569"
+      }, {
+        "item" : "NON-INVASIVE VENTILATION",
+        "count" : "47609"
+      }, {
+        "item" : "ISOLATION PROCEDURES",
+        "count" : "45238"
+      }, {
+        "item" : "CIRCUMCISION",
+        "count" : "39517"
+      }, {
+        "item" : "TRANSFUSION OF BLOOD AND BLOOD PRODUCTS",
+        "count" : "36138"
+      }, {
+        "item" : "ADMINISTRATION OF ANTIBIOTICS",
+        "count" : "35194"
+      }, {
+        "item" : "POTENTIAL COVID-19 THERAPIES",
+        "count" : "32505"
+      }, {
+        "item" : "VENOUS AND ARTERIAL CATHETER PLACEMENT",
+        "count" : "32010"
+      }, {
+        "item" : "ULTRASONOGRAPHY",
+        "count" : "25993"
+      }, {
+        "item" : "SUBSTANCE USE DETOXIFICATION",
+        "count" : "25355"
+      }, {
+        "item" : "MECHANICAL VENTILATION",
+        "count" : "23327"
+      }, {
+        "item" : "MEASUREMENT DURING CARDIAC CATHETERIZATION",
+        "count" : "23201"
+      }, {
+        "item" : "HEMODIALYSIS",
+        "count" : "21858"
+      }, {
+        "item" : "PERCUTANEOUS CORONARY INTERVENTIONS (PCI)",
+        "count" : "21703"
+      }, {
+        "item" : "KNEE ARTHROPLASTY",
+        "count" : "21432"
+      }, {
+        "item" : "ADMINISTRATION OF NUTRITIONAL AND ELECTROLYTIC SUBSTANCES",
+        "count" : "21025"
+      }, {
+        "item" : "ELECTROENCEPHALOGRAM (EEG)",
+        "count" : "20800"
+      } ],
+      "smallest" : "ABDOMINAL WALL PROCEDURES, NEC",
+      "count" : "2103433",
+      "cardinality" : "321"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452716,
+    "name" : "APR DRG Code",
+    "dataTypeName" : "text",
+    "description" : "The All Patients Refined Diagnosis Related Groups (APR-DRG) Classification Code.",
+    "fieldName" : "apr_drg_code",
+    "position" : 19,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372204,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "956",
+      "null" : "0",
+      "top" : [ {
+        "item" : "640",
+        "count" : "172392"
+      }, {
+        "item" : "560",
+        "count" : "124484"
+      }, {
+        "item" : "720",
+        "count" : "123521"
+      }, {
+        "item" : "137",
+        "count" : "61442"
+      }, {
+        "item" : "540",
+        "count" : "60157"
+      }, {
+        "item" : "194",
+        "count" : "57414"
+      }, {
+        "item" : "750",
+        "count" : "28747"
+      }, {
+        "item" : "463",
+        "count" : "26892"
+      }, {
+        "item" : "045",
+        "count" : "26114"
+      }, {
+        "item" : "139",
+        "count" : "24745"
+      }, {
+        "item" : "201",
+        "count" : "24396"
+      }, {
+        "item" : "469",
+        "count" : "24057"
+      }, {
+        "item" : "053",
+        "count" : "22341"
+      }, {
+        "item" : "383",
+        "count" : "21688"
+      }, {
+        "item" : "403",
+        "count" : "21359"
+      }, {
+        "item" : "420",
+        "count" : "21017"
+      }, {
+        "item" : "775",
+        "count" : "19979"
+      }, {
+        "item" : "140",
+        "count" : "19860"
+      }, {
+        "item" : "175",
+        "count" : "19480"
+      }, {
+        "item" : "751",
+        "count" : "19016"
+      } ],
+      "smallest" : "001",
+      "count" : "2103433",
+      "cardinality" : "334"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 589452738,
+    "name" : "APR DRG Description",
+    "dataTypeName" : "text",
+    "description" : "The APR-DRG Classification Code Description  in Calendar Year 2022, Version 39 of the APR- DRG Grouper.",
+    "fieldName" : "apr_drg_description",
+    "position" : 20,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372225,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "VIRAL MENINGITIS",
+      "null" : "0",
+      "top" : [ {
+        "item" : "NEONATE BIRTH WEIGHT > 2499 GRAMS, NORMAL NEWBORN OR NEONATE WITH OTHER PROBLEM",
+        "count" : "172392"
+      }, {
+        "item" : "VAGINAL DELIVERY",
+        "count" : "124484"
+      }, {
+        "item" : "SEPTICEMIA AND DISSEMINATED INFECTIONS",
+        "count" : "123521"
+      }, {
+        "item" : "MAJOR RESPIRATORY INFECTIONS AND INFLAMMATIONS",
+        "count" : "61442"
+      }, {
+        "item" : "CESAREAN SECTION WITHOUT STERILIZATION",
+        "count" : "60157"
+      }, {
+        "item" : "HEART FAILURE",
+        "count" : "57414"
+      }, {
+        "item" : "SCHIZOPHRENIA",
+        "count" : "28747"
+      }, {
+        "item" : "KIDNEY AND URINARY TRACT INFECTIONS",
+        "count" : "26892"
+      }, {
+        "item" : "CVA AND PRECEREBRAL OCCLUSION WITH INFARCTION",
+        "count" : "26114"
+      }, {
+        "item" : "OTHER PNEUMONIA",
+        "count" : "24745"
+      }, {
+        "item" : "CARDIAC ARRHYTHMIA AND CONDUCTION DISORDERS",
+        "count" : "24396"
+      }, {
+        "item" : "ACUTE KIDNEY INJURY",
+        "count" : "24057"
+      }, {
+        "item" : "SEIZURE",
+        "count" : "22341"
+      }, {
+        "item" : "CELLULITIS AND OTHER SKIN INFECTIONS",
+        "count" : "21688"
+      }, {
+        "item" : "PROCEDURES FOR OBESITY",
+        "count" : "21359"
+      }, {
+        "item" : "DIABETES",
+        "count" : "21017"
+      }, {
+        "item" : "ALCOHOL ABUSE AND DEPENDENCE",
+        "count" : "19979"
+      }, {
+        "item" : "CHRONIC OBSTRUCTIVE PULMONARY DISEASE",
+        "count" : "19860"
+      }, {
+        "item" : "PERCUTANEOUS CARDIAC INTERVENTION WITHOUT AMI",
+        "count" : "19480"
+      }, {
+        "item" : "MAJOR DEPRESSIVE DISORDERS AND OTHER OR UNSPECIFIED PSYCHOSES",
+        "count" : "19016"
+      } ],
+      "smallest" : "ABDOMINAL PAIN",
+      "count" : "2103433",
+      "cardinality" : "334"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452740,
+    "name" : "APR MDC Code",
+    "dataTypeName" : "text",
+    "description" : "All Patient Refined Major Diagnostic Category (APR MDC) Code.",
+    "fieldName" : "apr_mdc_code",
+    "position" : 21,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372227,
+    "width" : 171,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "25",
+      "null" : "0",
+      "top" : [ {
+        "item" : "05",
+        "count" : "259921"
+      }, {
+        "item" : "14",
+        "count" : "221014"
+      }, {
+        "item" : "15",
+        "count" : "203874"
+      }, {
+        "item" : "04",
+        "count" : "199151"
+      }, {
+        "item" : "08",
+        "count" : "161781"
+      }, {
+        "item" : "06",
+        "count" : "160799"
+      }, {
+        "item" : "18",
+        "count" : "159258"
+      }, {
+        "item" : "01",
+        "count" : "146694"
+      }, {
+        "item" : "11",
+        "count" : "93618"
+      }, {
+        "item" : "19",
+        "count" : "87323"
+      }, {
+        "item" : "10",
+        "count" : "79107"
+      }, {
+        "item" : "07",
+        "count" : "60368"
+      }, {
+        "item" : "20",
+        "count" : "57754"
+      }, {
+        "item" : "09",
+        "count" : "42671"
+      }, {
+        "item" : "16",
+        "count" : "28773"
+      }, {
+        "item" : "21",
+        "count" : "26349"
+      }, {
+        "item" : "23",
+        "count" : "25773"
+      }, {
+        "item" : "03",
+        "count" : "25695"
+      }, {
+        "item" : "17",
+        "count" : "20891"
+      }, {
+        "item" : "13",
+        "count" : "16920"
+      } ],
+      "smallest" : "00",
+      "count" : "2103433",
+      "cardinality" : "26"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 589452734,
+    "name" : "APR MDC Description",
+    "dataTypeName" : "text",
+    "description" : "All Patient Refined Major Diagnostic Category (APR MDC) Description.",
+    "fieldName" : "apr_mdc_description",
+    "position" : 22,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372221,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "PRE MDC",
+      "null" : "0",
+      "top" : [ {
+        "item" : "DISEASES AND DISORDERS OF THE CIRCULATORY SYSTEM",
+        "count" : "259921"
+      }, {
+        "item" : "PREGNANCY, CHILDBIRTH AND THE PUERPERIUM",
+        "count" : "221014"
+      }, {
+        "item" : "NEWBORNS AND OTHER NEONATES WITH CONDITIONS ORIGINATING IN THE PERINATAL PERIOD",
+        "count" : "203874"
+      }, {
+        "item" : "DISEASES AND DISORDERS OF THE RESPIRATORY SYSTEM",
+        "count" : "199151"
+      }, {
+        "item" : "DISEASES AND DISORDERS OF THE MUSCULOSKELETAL SYSTEM AND CONNECTIVE TISSUE",
+        "count" : "161781"
+      }, {
+        "item" : "DISEASES AND DISORDERS OF THE DIGESTIVE SYSTEM",
+        "count" : "160799"
+      }, {
+        "item" : "INFECTIOUS AND PARASITIC DISEASES (SYSTEMIC OR UNSPECIFIED SITES)",
+        "count" : "159258"
+      }, {
+        "item" : "DISEASES AND DISORDERS OF THE NERVOUS SYSTEM",
+        "count" : "146694"
+      }, {
+        "item" : "DISEASES AND DISORDERS OF THE KIDNEY AND URINARY TRACT",
+        "count" : "93618"
+      }, {
+        "item" : "MENTAL DISEASES AND DISORDERS",
+        "count" : "87323"
+      }, {
+        "item" : "ENDOCRINE, NUTRITIONAL AND METABOLIC DISEASES AND DISORDERS",
+        "count" : "79107"
+      }, {
+        "item" : "DISEASES AND DISORDERS OF THE HEPATOBILIARY SYSTEM AND PANCREAS",
+        "count" : "60368"
+      }, {
+        "item" : "ALCOHOL/DRUG USE AND ALCOHOL/DRUG INDUCED ORGANIC MENTAL DISORDERS",
+        "count" : "57754"
+      }, {
+        "item" : "DISEASES AND DISORDERS OF THE SKIN, SUBCUTANEOUS TISSUE AND BREAST",
+        "count" : "42671"
+      }, {
+        "item" : "DISEASES AND DISORDERS OF THE BLOOD AND BLOOD FORMING ORGANS AND IMMUNOLOGICAL DISORDERS",
+        "count" : "28773"
+      }, {
+        "item" : "INJURIES, POISONINGS AND TOXIC EFFECTS OF DRUGS",
+        "count" : "26349"
+      }, {
+        "item" : "FACTORS INFLUENCING HEALTH STATUS AND OTHER CONTACTS WITH HEALTH SERVICES",
+        "count" : "25773"
+      }, {
+        "item" : "DISEASES AND DISORDERS OF THE EAR, NOSE, MOUTH AND THROAT",
+        "count" : "25695"
+      }, {
+        "item" : "MYELOPROLIFERATIVE DISEASES AND DISORDERS, AND POORLY DIFFERENTIATED NEOPLASM",
+        "count" : "20891"
+      }, {
+        "item" : "DISEASES AND DISORDERS OF THE FEMALE REPRODUCTIVE SYSTEM",
+        "count" : "16920"
+      } ],
+      "smallest" : "ALCOHOL/DRUG USE AND ALCOHOL/DRUG INDUCED ORGANIC MENTAL DISORDERS",
+      "count" : "2103433",
+      "cardinality" : "26"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452727,
+    "name" : "APR Severity of Illness Code",
+    "dataTypeName" : "text",
+    "description" : "All Patient Refined Severity of Illness (APR SOI).",
+    "fieldName" : "apr_severity_of_illness_code",
+    "position" : 23,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372215,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "4",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2",
+        "count" : "757732"
+      }, {
+        "item" : "1",
+        "count" : "625731"
+      }, {
+        "item" : "3",
+        "count" : "504106"
+      }, {
+        "item" : "4",
+        "count" : "215228"
+      }, {
+        "item" : "0",
+        "count" : "636"
+      } ],
+      "smallest" : "0",
+      "count" : "2103433",
+      "cardinality" : "5"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 589452741,
+    "name" : "APR Severity of Illness Description",
+    "dataTypeName" : "text",
+    "description" : "All Patient Refined Severity of Illness (APR SOI) description.",
+    "fieldName" : "apr_severity_of_illness",
+    "position" : 24,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372228,
+    "cachedContents" : {
+      "non_null" : "2102797",
+      "largest" : "Moderate",
+      "null" : "636",
+      "top" : [ {
+        "item" : "Moderate",
+        "count" : "757732"
+      }, {
+        "item" : "Minor",
+        "count" : "625731"
+      }, {
+        "item" : "Major",
+        "count" : "504106"
+      }, {
+        "item" : "Extreme",
+        "count" : "215228"
+      } ],
+      "smallest" : "Extreme",
+      "count" : "2103433",
+      "cardinality" : "4"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452742,
+    "name" : "APR Risk of Mortality",
+    "dataTypeName" : "text",
+    "description" : "All Patient Refined Risk of Mortality (APR ROM).",
+    "fieldName" : "apr_risk_of_mortality",
+    "position" : 25,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372229,
+    "cachedContents" : {
+      "non_null" : "2102797",
+      "largest" : "Moderate",
+      "null" : "636",
+      "top" : [ {
+        "item" : "Minor",
+        "count" : "1051624"
+      }, {
+        "item" : "Moderate",
+        "count" : "441471"
+      }, {
+        "item" : "Major",
+        "count" : "399691"
+      }, {
+        "item" : "Extreme",
+        "count" : "210011"
+      } ],
+      "smallest" : "Extreme",
+      "count" : "2103433",
+      "cardinality" : "4"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452712,
+    "name" : "APR Medical Surgical Description",
+    "dataTypeName" : "text",
+    "description" : "The APR-DRG specific classification of Medical, Surgical or Not Applicable.",
+    "fieldName" : "apr_medical_surgical",
+    "position" : 26,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372200,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "Surgical",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Medical",
+        "count" : "1609927"
+      }, {
+        "item" : "Surgical",
+        "count" : "492870"
+      }, {
+        "item" : "Not Applicable",
+        "count" : "636"
+      } ],
+      "smallest" : "Medical",
+      "count" : "2103433",
+      "cardinality" : "3"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452722,
+    "name" : "Payment Typology 1",
+    "dataTypeName" : "text",
+    "description" : "A description of the type of payment for this occurrence.",
+    "fieldName" : "payment_typology_1",
+    "position" : 27,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372210,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "Self-Pay",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Medicare",
+        "count" : "843332"
+      }, {
+        "item" : "Medicaid",
+        "count" : "653010"
+      }, {
+        "item" : "Private Health Insurance",
+        "count" : "301574"
+      }, {
+        "item" : "Blue Cross/Blue Shield",
+        "count" : "212548"
+      }, {
+        "item" : "Self-Pay",
+        "count" : "26695"
+      }, {
+        "item" : "Miscellaneous/Other",
+        "count" : "22984"
+      }, {
+        "item" : "Managed Care, Unspecified",
+        "count" : "21686"
+      }, {
+        "item" : "Federal/State/Local/VA",
+        "count" : "20400"
+      }, {
+        "item" : "Department of Corrections",
+        "count" : "1204"
+      } ],
+      "smallest" : "Blue Cross/Blue Shield",
+      "count" : "2103433",
+      "cardinality" : "9"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452726,
+    "name" : "Payment Typology 2",
+    "dataTypeName" : "text",
+    "description" : "A description of the type of payment for this occurrence.",
+    "fieldName" : "payment_typology_2",
+    "position" : 28,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372214,
+    "cachedContents" : {
+      "non_null" : "981936",
+      "largest" : "Self-Pay",
+      "null" : "1121497",
+      "top" : [ {
+        "item" : "Medicaid",
+        "count" : "407713"
+      }, {
+        "item" : "Medicare",
+        "count" : "171209"
+      }, {
+        "item" : "Self-Pay",
+        "count" : "141815"
+      }, {
+        "item" : "Private Health Insurance",
+        "count" : "138837"
+      }, {
+        "item" : "Blue Cross/Blue Shield",
+        "count" : "98929"
+      }, {
+        "item" : "Federal/State/Local/VA",
+        "count" : "12053"
+      }, {
+        "item" : "Miscellaneous/Other",
+        "count" : "8691"
+      }, {
+        "item" : "Managed Care, Unspecified",
+        "count" : "2582"
+      }, {
+        "item" : "Department of Corrections",
+        "count" : "107"
+      } ],
+      "smallest" : "Blue Cross/Blue Shield",
+      "count" : "2103433",
+      "cardinality" : "9"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452728,
+    "name" : "Payment Typology 3",
+    "dataTypeName" : "text",
+    "description" : "A description of the type of payment for this occurrence.",
+    "fieldName" : "payment_typology_3",
+    "position" : 29,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372216,
+    "cachedContents" : {
+      "non_null" : "289071",
+      "largest" : "Self-Pay",
+      "null" : "1814362",
+      "top" : [ {
+        "item" : "Self-Pay",
+        "count" : "173927"
+      }, {
+        "item" : "Medicaid",
+        "count" : "68668"
+      }, {
+        "item" : "Private Health Insurance",
+        "count" : "20553"
+      }, {
+        "item" : "Blue Cross/Blue Shield",
+        "count" : "11692"
+      }, {
+        "item" : "Medicare",
+        "count" : "10948"
+      }, {
+        "item" : "Federal/State/Local/VA",
+        "count" : "2133"
+      }, {
+        "item" : "Miscellaneous/Other",
+        "count" : "687"
+      }, {
+        "item" : "Managed Care, Unspecified",
+        "count" : "440"
+      }, {
+        "item" : "Department of Corrections",
+        "count" : "23"
+      } ],
+      "smallest" : "Blue Cross/Blue Shield",
+      "count" : "2103433",
+      "cardinality" : "9"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452732,
+    "name" : "Birth Weight",
+    "dataTypeName" : "text",
+    "description" : "The neonate birth weight in grams; rounded to nearest 100 g.",
+    "fieldName" : "birth_weight",
+    "position" : 30,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372219,
+    "cachedContents" : {
+      "non_null" : "208637",
+      "largest" : "UNKN",
+      "null" : "1894796",
+      "top" : [ {
+        "item" : "03200",
+        "count" : "17152"
+      }, {
+        "item" : "03300",
+        "count" : "16954"
+      }, {
+        "item" : "03400",
+        "count" : "16203"
+      }, {
+        "item" : "03100",
+        "count" : "16165"
+      }, {
+        "item" : "03000",
+        "count" : "14959"
+      }, {
+        "item" : "03500",
+        "count" : "14708"
+      }, {
+        "item" : "02900",
+        "count" : "12824"
+      }, {
+        "item" : "03600",
+        "count" : "12590"
+      }, {
+        "item" : "02800",
+        "count" : "10422"
+      }, {
+        "item" : "03700",
+        "count" : "10382"
+      }, {
+        "item" : "02700",
+        "count" : "8183"
+      }, {
+        "item" : "03800",
+        "count" : "8084"
+      }, {
+        "item" : "02600",
+        "count" : "6318"
+      }, {
+        "item" : "03900",
+        "count" : "6211"
+      }, {
+        "item" : "02500",
+        "count" : "4872"
+      }, {
+        "item" : "04000",
+        "count" : "4418"
+      }, {
+        "item" : "02400",
+        "count" : "3777"
+      }, {
+        "item" : "04100",
+        "count" : "3212"
+      }, {
+        "item" : "02300",
+        "count" : "2933"
+      }, {
+        "item" : "02200",
+        "count" : "2245"
+      } ],
+      "smallest" : "00400",
+      "count" : "2103433",
+      "cardinality" : "73"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 589452711,
+    "name" : "Emergency Department Indicator",
+    "dataTypeName" : "text",
+    "description" : "The Emergency Department Indicator is set based on the submitted revenue codes. If the record contained an Emergency  Department revenue code of 045X, the indicator is set to \"Y\", otherwise it will  be “N”. ",
+    "fieldName" : "emergency_department_indicator",
+    "position" : 31,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372199,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "Y",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Y",
+        "count" : "1337271"
+      }, {
+        "item" : "N",
+        "count" : "766162"
+      } ],
+      "smallest" : "N",
+      "count" : "2103433",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 589452718,
+    "name" : "Total Charges",
+    "dataTypeName" : "text",
+    "description" : "Total charges for the discharge.",
+    "fieldName" : "total_charges",
+    "position" : 32,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372206,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "9,999.99",
+      "null" : "0",
+      "top" : [ {
+        "item" : "3,614.00",
+        "count" : "403"
+      }, {
+        "item" : "26,540.92",
+        "count" : "350"
+      }, {
+        "item" : "11,472.72",
+        "count" : "293"
+      }, {
+        "item" : "24,338.75",
+        "count" : "270"
+      }, {
+        "item" : "18,743.01",
+        "count" : "260"
+      }, {
+        "item" : "4,464.94",
+        "count" : "256"
+      }, {
+        "item" : "8,791.94",
+        "count" : "235"
+      }, {
+        "item" : "3,620.87",
+        "count" : "230"
+      }, {
+        "item" : "13,571.65",
+        "count" : "219"
+      }, {
+        "item" : "15,611.25",
+        "count" : "219"
+      }, {
+        "item" : "15,773.82",
+        "count" : "215"
+      }, {
+        "item" : "9,203.04",
+        "count" : "192"
+      }, {
+        "item" : "26,874.42",
+        "count" : "192"
+      }, {
+        "item" : "15,082.10",
+        "count" : "190"
+      }, {
+        "item" : "8,965.47",
+        "count" : "177"
+      }, {
+        "item" : "17,690.10",
+        "count" : "176"
+      }, {
+        "item" : "4,638.47",
+        "count" : "174"
+      }, {
+        "item" : "5,761.36",
+        "count" : "173"
+      }, {
+        "item" : "14,565.72",
+        "count" : "168"
+      }, {
+        "item" : "18,721.01",
+        "count" : "165"
+      } ],
+      "smallest" : "0.00",
+      "count" : "2103433",
+      "cardinality" : "1837017"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 589452720,
+    "name" : "Total Costs",
+    "dataTypeName" : "text",
+    "description" : "Total estimated cost for the discharge",
+    "fieldName" : "total_costs",
+    "position" : 33,
+    "renderTypeName" : "text",
+    "tableColumnId" : 151372208,
+    "cachedContents" : {
+      "non_null" : "2103433",
+      "largest" : "9,999.99",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1,630.84",
+        "count" : "401"
+      }, {
+        "item" : "9,948.29",
+        "count" : "351"
+      }, {
+        "item" : "3,053.34",
+        "count" : "293"
+      }, {
+        "item" : "8,083.83",
+        "count" : "270"
+      }, {
+        "item" : "2,985.19",
+        "count" : "268"
+      }, {
+        "item" : "1,374.94",
+        "count" : "256"
+      }, {
+        "item" : "2,714.35",
+        "count" : "235"
+      }, {
+        "item" : "1,633.89",
+        "count" : "230"
+      }, {
+        "item" : "4,149.01",
+        "count" : "219"
+      }, {
+        "item" : "6,013.46",
+        "count" : "215"
+      }, {
+        "item" : "1,743.66",
+        "count" : "196"
+      }, {
+        "item" : "2,384.85",
+        "count" : "194"
+      }, {
+        "item" : "9,983.18",
+        "count" : "193"
+      }, {
+        "item" : "2,759.04",
+        "count" : "177"
+      }, {
+        "item" : "1,924.39",
+        "count" : "176"
+      }, {
+        "item" : "4,157.08",
+        "count" : "175"
+      }, {
+        "item" : "2,982.28",
+        "count" : "175"
+      }, {
+        "item" : "1,419.63",
+        "count" : "174"
+      }, {
+        "item" : "3,278.40",
+        "count" : "170"
+      }, {
+        "item" : "1,566.23",
+        "count" : "168"
+      } ],
+      "smallest" : "0.00",
+      "count" : "2103433",
+      "cardinality" : "1579320"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "See Terms of Use"
+  },
+  "metadata" : {
+    "attachments" : [ {
+      "filename" : "NYSDOH_SPARCS_De-Identified_Overview_2022.pdf",
+      "assetId" : "21cf8192-0170-4b4a-bad3-190b4ab9a09c",
+      "name" : "NYSDOH_SPARCS_De-Identified_Overview_2022.pdf"
+    }, {
+      "filename" : "NYSDOH_SPARCS_De-Identified_Data_Dictionary_2022.pdf",
+      "assetId" : "e6d93a8d-6ecd-419f-a282-f7c3e3537b17",
+      "name" : "NYSDOH_SPARCS_De-Identified_Data_Dictionary_2022.pdf"
+    } ],
+    "custom_fields" : {
+      "Dataset Summary" : {
+        "Posting Frequency" : "Yearly",
+        "Program Owner" : "Center for Applied Research and Evaluation",
+        "Time Period" : "Discharges that occurred in calendar year 2022",
+        "Office/Division" : "Office of Health Services Quality and Analytics",
+        "Coverage" : "Statewide",
+        "Granularity" : "Discharge",
+        "Units" : "Discharge"
+      },
+      "Disclaimers" : {
+        "Limitations" : "Note: Data is subject to change. At the time of this open dataset release, there are facilities that are not in full compliance with applicable reporting requirements. For more information visit: https://www.health.ny.gov/statistics/sparcs/",
+        "Disclaimer" : "The de-identified data file contains basic record level detail; it does not contain data that is protected health information (PHI) under HIPAA. The health information contained in the file is not individually identifiable; all data elements that are considered identifiable have been redacted. Secondary diagnoses and procedures, as well as revenue codes have been excluded from this file."
+      },
+      "Notes" : {
+        "Notes" : "Discharges that are identified as abortion will have some information redacted; PFI, Facility Name, Health Service Area, Hospital County, Operating Certificate, and all provider license numbers. Patient zip code is limited to the first three digits. However, in cases where the population size for the zip code is less than 20,000, if the cell size on patient classification strata are less than 10, or if the record is an abortion then the zip code is blank. The code “OOS” indicates Out of State zip codes. Patient age is presented in age groups: 0 to 17, 18 to 29, 30 to 49, 50 to 69, and 70 or Older. For years beginning with 2011, the variable indicating the type of insurance expected to pay the discharge has changed. Originally it was the Source of Payment. Effective December 2015, it is now the Payment Typology."
+      },
+      "Dataset Information" : {
+        "Agency" : "Health, Department of"
+      }
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "s9j2-nqmr",
+    "displayName" : "Open Data NY - DOH",
+    "profileImageUrlLarge" : "/api/users/s9j2-nqmr/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/s9j2-nqmr/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/s9j2-nqmr/profile_images/TINY",
+    "screenName" : "Open Data NY - DOH",
+    "type" : "interactive",
+    "flags" : [ "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "s9j2-nqmr",
+    "displayName" : "Open Data NY - DOH",
+    "profileImageUrlLarge" : "/api/users/s9j2-nqmr/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/s9j2-nqmr/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/s9j2-nqmr/profile_images/TINY",
+    "screenName" : "Open Data NY - DOH",
+    "type" : "interactive",
+    "flags" : [ "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "sparcs", "de-identified", "inpatient", "discharges", "2022", "ip-d" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

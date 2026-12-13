@@ -1,0 +1,31 @@
+"grouping","variable","level","n","share_pct","mean_charges","sd_charges","median_charges","iqr_charges","mean_los","severity_rate_pct","severity_ci_low_pct","severity_ci_high_pct"
+"All deliveries","all","All",197979,100,32811.27,27575.71,28620.07,24233.59,2.71,11.92,NA,NA
+"Race/ethnicity","race_ethnicity","Non-Hispanic White",86041,43.46,28461.49,24981.74,24401.41,23024.64,2.54,8.93,8.74,9.12
+"Race/ethnicity","race_ethnicity","Hispanic (any race)",39656,20.03,36630.65,27349.78,31742.49,22742.97,2.78,14.64,14.3,14.99
+"Race/ethnicity","race_ethnicity","Non-Hispanic Black",21163,10.69,37425.13,32443.79,31542.69,27708.56,3.04,17.16,16.65,17.67
+"Race/ethnicity","race_ethnicity","Non-Hispanic Other/Multi",29766,15.03,36164.47,26269.87,32091.76,24031.69,2.75,12.79,12.41,13.17
+"Race/ethnicity","race_ethnicity","Unknown ethnicity",21353,10.79,33998.19,31621.05,28679.92,21860.66,2.88,12.47,12.03,12.91
+"Primary payer","payer","Medicaid",97022,49.01,32665.69,26859.64,28238.5,22690.81,2.7,12.46,12.25,12.67
+"Primary payer","payer","Private",95643,48.31,33476.13,27921.07,29786.3,25347.42,2.72,11.46,11.26,11.66
+"Primary payer","payer","Medicare",1379,0.7,29157.79,39083.62,18873.13,22762.51,2.91,16.82,14.85,18.8
+"Primary payer","payer","Other government",2247,1.13,18392.81,22591.3,12783.5,12322.91,2.69,6.45,5.44,7.47
+"Primary payer","payer","Self-pay or other",1688,0.85,25686.37,35478.79,17972.33,23706.03,2.52,9.6,8.19,11
+"Health Service Area","region_label","New York City",95331,48.15,40381.43,28636.61,34199.44,21345.92,2.8,14.24,14.02,14.46
+"Health Service Area","region_label","Long Island",29036,14.67,38696.94,26252.45,32875.5,18223.61,2.63,13.9,13.51,14.3
+"Health Service Area","region_label","Hudson Valley",20838,10.53,35004.82,32748.31,28502.02,22215.1,2.69,8.13,7.76,8.5
+"Health Service Area","region_label","Western NY",13520,6.83,15844.3,11969.31,12195.44,10045.54,2.68,7.48,7.03,7.92
+"Health Service Area","region_label","Central NY",12692,6.41,14009.95,10470.79,11389.1,8505.93,2.77,6.91,6.47,7.35
+"Health Service Area","region_label","Capital/Adirondack",11875,6,17645.38,11003.88,15757.26,9733.33,2.61,7.24,6.78,7.71
+"Health Service Area","region_label","Finger Lakes",11875,6,12897.52,11141.42,10681.92,7574.96,2.42,10.86,10.3,11.42
+"Health Service Area","region_label","Southern Tier",2464,1.24,12146.42,8755.29,9452.15,7900.49,2.37,6.37,5.41,7.34
+"Health Service Area","region_label","Redacted",348,0.18,24860.05,18742.17,19899.96,21354.34,2.06,26.15,21.53,30.77
+"Delivery method","delivery_method","Vaginal",130155,65.74,26746.2,18960.59,25039.19,19744.17,2.35,9.59,9.43,9.75
+"Delivery method","delivery_method","Cesarean",67824,34.26,44450.22,36383.22,38585.68,31611.99,3.42,16.39,16.11,16.67
+"Admission type","admission_type","Elective",92707,46.83,31568.43,24785.8,27767.3,24804.69,2.6,11.12,10.91,11.32
+"Admission type","admission_type","Emergency",57211,28.9,39300.1,33207.31,33619.27,22541.95,2.92,14.66,14.37,14.95
+"Admission type","admission_type","Urgent",47856,24.17,27426.3,23455.82,22903.65,21121.98,2.68,10.17,9.9,10.44
+"Admission type","admission_type","Other or not available",205,0.1,41064.51,33165.1,32562.86,21539.72,2.8,16.1,11.07,21.13
+"Age group","age_group","0 to 17",1183,0.6,27809.29,19637.88,23594.92,21310.17,2.85,15.22,13.17,17.26
+"Age group","age_group","18 to 29",77781,39.29,29535.75,23224.3,25794.56,22782.26,2.65,11.01,10.79,11.23
+"Age group","age_group","30 to 49",118879,60.05,34958.65,29854.01,30639.61,24554.25,2.75,12.44,12.26,12.63
+"Age group","age_group","50 to 69",136,0.07,72614.26,64362.4,62050.41,33483.47,4.81,36.76,28.66,44.87

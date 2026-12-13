@@ -1,0 +1,26 @@
+"race_ethnicity","payer","n","mean_charges","severity_rate_pct"
+"Non-Hispanic White","Medicaid",27724,26685.01,7.81
+"Hispanic (any race)","Medicaid",30126,35867.59,14.62
+"Non-Hispanic Black","Medicaid",12854,34451.92,16.7
+"Non-Hispanic Other/Multi","Medicaid",14633,34017.25,12.31
+"Unknown ethnicity","Medicaid",11685,34942.96,13.46
+"Non-Hispanic White","Private",55498,29847.84,9.51
+"Hispanic (any race)","Private",8878,39738.95,14.86
+"Non-Hispanic Black","Private",7607,42807.19,18.05
+"Non-Hispanic Other/Multi","Private",14541,38797.57,13.42
+"Unknown ethnicity","Private",9119,33191.09,11.4
+"Non-Hispanic White","Medicare",659,21101.25,13.51
+"Hispanic (any race)","Medicare",236,34964.54,19.07
+"Non-Hispanic Black","Medicare",268,40627.46,24.63
+"Non-Hispanic Other/Multi","Medicare",113,28727.26,9.73
+"Unknown ethnicity","Medicare",103,38028.18,20.39
+"Non-Hispanic White","Other government",1246,17314.34,6.02
+"Hispanic (any race)","Other government",232,19427.74,7.76
+"Non-Hispanic Black","Other government",257,23188.75,8.17
+"Non-Hispanic Other/Multi","Other government",277,18697.32,7.58
+"Unknown ethnicity","Other government",235,17485.44,4.26
+"Non-Hispanic White","Self-pay or other",914,18670.88,8.32
+"Hispanic (any race)","Self-pay or other",184,35417.15,11.96
+"Non-Hispanic Black","Self-pay or other",177,37858.9,14.12
+"Non-Hispanic Other/Multi","Self-pay or other",202,30278.56,9.9
+"Unknown ethnicity","Self-pay or other",211,32982.72,9

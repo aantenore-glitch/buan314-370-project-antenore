@@ -27,22 +27,25 @@
 
 **Integrity.** The raw file is set read-only after download and is never edited; the script refuses to overwrite an existing copy.
 
-## Field definitions and documentation (to fetch)
+## Field definitions and documentation (fetched 2026-12-13)
 
-We will fetch NYSDOH's official field definitions and save them under `documentation/reference/`, so every variable used in this project is defined from the source and **nothing is marked UNVERIFIED**:
+Official NYSDOH documentation, saved unmodified in `documentation/reference/`. The codebook's definitions are verified against these files, and no field is UNVERIFIED.
 
-| Document | Where | Status |
-|---|---|---|
-| *NYSDOH SPARCS De-Identified Data Dictionary 2022* (PDF) | Attachment on https://health.data.ny.gov/d/5dtw-tffi | To fetch |
-| *NYSDOH SPARCS De-Identified Overview 2022* (PDF) | Attachment on the same dataset page | To fetch |
-| Column descriptions (33 of 33 fields) | Dataset metadata, `https://health.data.ny.gov/api/views/5dtw-tffi.json` | Available; to save as a dated copy |
-| Health Data NY Terms of Use (dataset license reads "See Terms of Use") | Health Data NY site | To fetch and quote |
+| Document | File | Source URL | Downloaded (UTC) | Size | SHA-256 |
+|---|---|---|---|---|---|
+| *Hospital Inpatient Discharges (SPARCS De-Identified): 2022 — Data Dictionary* (NYSDOH OHSQA, Sept 2024, 3 pages) | `reference/NYSDOH_SPARCS_De-Identified_Data_Dictionary_2022.pdf` | `https://health.data.ny.gov/api/views/5dtw-tffi/files/e6d93a8d-6ecd-419f-a282-f7c3e3537b17?download=true` | 2026-12-13T07:40Z | 175,936 bytes | `0f1f86a636d41e095851da51c933dfe5c94265de8fa5e60ae6167b2cb6d2ebd9` |
+| *… 2022 — Overview* (NYSDOH OHSQA, Sept 2024, 5 pages) | `reference/NYSDOH_SPARCS_De-Identified_Overview_2022.pdf` | `https://health.data.ny.gov/api/views/5dtw-tffi/files/21cf8192-0170-4b4a-bad3-190b4ab9a09c?download=true` | 2026-12-13T07:40Z | 162,234 bytes | `3b2946b0f99290de01bc005c47e510a74411f40792cca9eec51084dee68a054b` |
+| Socrata dataset metadata (33 column descriptions, license field, attachments) | `reference/socrata_metadata_5dtw-tffi_2026-12-13.json` | `https://health.data.ny.gov/api/views/5dtw-tffi.json` | 2026-12-13T07:40Z | 56,969 bytes | — (metadata changes over time) |
 
-Until then, the codebook should mark any definition not taken from these documents as **UNVERIFIED**.
+Points confirmed from these documents:
+- **Publisher:** NYSDOH Office of Health Services Quality and Analytics, Center for Applied Research and Evaluation.
+- **Data status:** provisional and subject to change (Overview p.4).
+- **Public availability:** the de-identified file contains no HIPAA PHI and "is public under the Freedom of Information Law (FOIL)" (Overview p.3).
+- **Age group** is age at **admission**/visit (Dictionary p.2). The web metadata says "discharge"; the dictionary is followed.
+- **"Other Race"** includes Native Americans and Asian/Pacific Islander (Dictionary p.2).
+- **Length of stay** of 120 days or more is aggregated to "120+" (Dictionary p.2).
+- **Total costs** are estimated as charges × the facility's ratio of cost to charges, using 2019 audited RCCs for 2022 (Overview p.3).
+- **APR-DRG** grouper version 39 and CCSR version 2023.1 for 2022 (Overview p.2).
+- **Field lengths:** Health Service Area is 15 characters, which is why the file stores "Capital/Adirond" for Capital/Adirondack.
 
-Facts already confirmed from the dataset metadata (checked 2026-12-13):
-- Publisher: New York State Department of Health, Office of Health Services Quality and Analytics.
-- Granularity: one row per discharge.
-- The file contains no HIPAA protected health information.
-- Abortion records have facility name, PFI, health service area, county and operating certificate redacted.
-- The 3-digit zip is blank when the zip's population is under 20,000, when a cell is smaller than 10, or for abortion records.
+Still open: the Health Data NY Terms of Use page referenced by the dataset's license field ("See Terms of Use") has not been saved. The FOIL statement above confirms the file is public.

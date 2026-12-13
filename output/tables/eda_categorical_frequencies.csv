@@ -1,0 +1,231 @@
+"variable","level","n","share_pct"
+"region","New York City",95331,48.15
+"region","Long Island",29036,14.67
+"region","Hudson Valley",20838,10.53
+"region","Western NY",13520,6.83
+"region","Central NY",12692,6.41
+"region","Capital/Adirond",11875,6
+"region","Finger Lakes",11875,6
+"region","Southern Tier",2464,1.24
+"region","Redacted",348,0.18
+"county","Manhattan",38019,19.2
+"county","Kings",21770,11
+"county","Queens",19479,9.84
+"county","Nassau",15344,7.75
+"county","Suffolk",13692,6.92
+"county","Erie",10694,5.4
+"county","Bronx",10610,5.36
+"county","Westchester",9133,4.61
+"county","Monroe",8843,4.47
+"county","Onondaga",6019,3.04
+"county","Richmond",5453,2.75
+"county","Rockland",5028,2.54
+"county","Albany",4943,2.5
+"county","Dutchess",3381,1.71
+"county","Orange",2547,1.29
+"county","Broome",2272,1.15
+"county","Jefferson",1886,0.95
+"county","Oneida",1813,0.92
+"county","Schenectady",1776,0.9
+"county","Warren",1113,0.56
+"county","Otsego",955,0.48
+"county","Chemung",929,0.47
+"county","Rensselaer",811,0.41
+"county","Tompkins",810,0.41
+"county","Saratoga",767,0.39
+"county","Ontario",744,0.38
+"county","Clinton",683,0.34
+"county","St Lawrence",682,0.34
+"county","Chautauqua",680,0.34
+"county","Cattaraugus",595,0.3
+"county","Niagara",582,0.29
+"county","Steuben",546,0.28
+"county","Sullivan",512,0.26
+"county","Wayne",509,0.26
+"county","Madison",477,0.24
+"county","Genesee",436,0.22
+"county","Oswego",377,0.19
+"county","Allegany",367,0.19
+"county","Cayuga",352,0.18
+"county","Redacted",348,0.18
+"county","Montgomery",333,0.17
+"county","Fulton",308,0.16
+"county","Livingston",304,0.15
+"county","Cortland",276,0.14
+"county","Chenango",192,0.1
+"county","Franklin",186,0.09
+"county","Ulster",182,0.09
+"county","Wyoming",166,0.08
+"county","Putnam",55,0.03
+"age_group","30 to 49",118879,60.05
+"age_group","18 to 29",77781,39.29
+"age_group","0 to 17",1183,0.6
+"age_group","50 to 69",136,0.07
+"race","White",99209,50.11
+"race","Other Race",68190,34.44
+"race","Black/African American",27581,13.93
+"race","Multi-racial",2999,1.51
+"ethnicity","Not Span/Hispanic",136667,69.03
+"ethnicity","Spanish/Hispanic",39656,20.03
+"ethnicity","Unknown",21353,10.79
+"ethnicity","Multi-ethnic",303,0.15
+"race_ethnicity","Non-Hispanic White",86041,43.46
+"race_ethnicity","Hispanic (any race)",39656,20.03
+"race_ethnicity","Non-Hispanic Other/Multi",29766,15.03
+"race_ethnicity","Unknown ethnicity",21353,10.79
+"race_ethnicity","Non-Hispanic Black",21163,10.69
+"payer","Medicaid",97022,49.01
+"payer","Private",95643,48.31
+"payer","Other government",2247,1.13
+"payer","Self-pay or other",1688,0.85
+"payer","Medicare",1379,0.7
+"payer_detail","Medicaid",97022,49.01
+"payer_detail","Private Health Insurance",53235,26.89
+"payer_detail","Blue Cross/Blue Shield",39518,19.96
+"payer_detail","Managed Care, Unspecified",2890,1.46
+"payer_detail","Federal/State/Local/VA",2239,1.13
+"payer_detail","Medicare",1379,0.7
+"payer_detail","Self-Pay",994,0.5
+"payer_detail","Miscellaneous/Other",694,0.35
+"payer_detail","Department of Corrections",8,0
+"admission_type","Elective",92707,46.83
+"admission_type","Emergency",57211,28.9
+"admission_type","Urgent",47856,24.17
+"admission_type","Other or not available",205,0.1
+"drg_description","VAGINAL DELIVERY",124484,62.88
+"drg_description","CESAREAN SECTION WITHOUT STERILIZATION",60157,30.39
+"drg_description","CESAREAN SECTION WITH STERILIZATION",7667,3.87
+"drg_description","VAGINAL DELIVERY WITH O.R. PROCEDURE EXCEPT STERILIZATION AND/OR D&C",4585,2.32
+"drg_description","VAGINAL DELIVERY WITH STERILIZATION AND/OR D&C",1086,0.55
+"delivery_method","Vaginal",130155,65.74
+"delivery_method","Cesarean",67824,34.26
+"severity_level","Minor",92642,46.79
+"severity_level","Moderate",81747,41.29
+"severity_level","Major",22623,11.43
+"severity_level","Extreme",967,0.49
+"facility_id","001458",7497,3.79
+"facility_id","001630",7245,3.66
+"facility_id","001456",6567,3.32
+"facility_id","000541",6138,3.1
+"facility_id","001305",6041,3.05
+"facility_id","001463",5057,2.55
+"facility_id","000511",5032,2.54
+"facility_id","001306",4237,2.14
+"facility_id","001466",4213,2.13
+"facility_id","000245",4013,2.03
+"facility_id","001304",4000,2.02
+"facility_id","001464",3981,2.01
+"facility_id","001450",3815,1.93
+"facility_id","000208",3606,1.82
+"facility_id","000779",3602,1.82
+"facility_id","000636",3571,1.8
+"facility_id","000413",3117,1.57
+"facility_id","003058",3009,1.52
+"facility_id","000005",2819,1.42
+"facility_id","001738",2771,1.4
+"facility_id","000218",2757,1.39
+"facility_id","003067",2747,1.39
+"facility_id","001740",2682,1.35
+"facility_id","000409",2667,1.35
+"facility_id","001637",2510,1.27
+"facility_id","000925",2425,1.22
+"facility_id","000924",2395,1.21
+"facility_id","000181",2383,1.2
+"facility_id","000527",2332,1.18
+"facility_id","001628",2298,1.16
+"facility_id","003975",2195,1.11
+"facility_id","001626",2179,1.1
+"facility_id","000001",2124,1.07
+"facility_id","000913",2021,1.02
+"facility_id","001638",2018,1.02
+"facility_id","001045",1953,0.99
+"facility_id","001117",1946,0.98
+"facility_id","000848",1776,0.9
+"facility_id","001437",1755,0.89
+"facility_id","001165",1753,0.89
+"facility_id","000411",1688,0.85
+"facility_id","000213",1576,0.8
+"facility_id","000058",1542,0.78
+"facility_id","001629",1535,0.78
+"facility_id","000367",1531,0.77
+"facility_id","001178",1516,0.77
+"facility_id","001172",1492,0.75
+"facility_id","000630",1489,0.75
+"facility_id","000776",1426,0.72
+"facility_id","001294",1390,0.7
+"facility_id","000471",1371,0.69
+"facility_id","001301",1322,0.67
+"facility_id","001692",1317,0.67
+"facility_id","001438",1308,0.66
+"facility_id","001633",1298,0.66
+"facility_id","001288",1289,0.65
+"facility_id","000896",1227,0.62
+"facility_id","000599",1185,0.6
+"facility_id","001168",1147,0.58
+"facility_id","001097",1141,0.58
+"facility_id","001005",1113,0.56
+"facility_id","001122",1096,0.55
+"facility_id","000699",1094,0.55
+"facility_id","000694",1029,0.52
+"facility_id","000192",998,0.5
+"facility_id","001186",998,0.5
+"facility_id","001139",983,0.5
+"facility_id","001454",963,0.49
+"facility_id","000628",959,0.48
+"facility_id","000746",955,0.48
+"facility_id","000528",949,0.48
+"facility_id","001318",939,0.47
+"facility_id","000116",929,0.47
+"facility_id","000513",878,0.44
+"facility_id","000756",811,0.41
+"facility_id","000977",810,0.41
+"facility_id","000818",767,0.39
+"facility_id","000678",735,0.37
+"facility_id","000043",730,0.37
+"facility_id","001039",694,0.35
+"facility_id","001176",693,0.35
+"facility_id","000889",690,0.35
+"facility_id","001129",684,0.35
+"facility_id","000135",683,0.34
+"facility_id","000103",668,0.34
+"facility_id","001445",666,0.34
+"facility_id","001072",636,0.32
+"facility_id","000589",628,0.32
+"facility_id","001286",627,0.32
+"facility_id","001320",607,0.31
+"facility_id","000066",595,0.3
+"facility_id","000815",561,0.28
+"facility_id","000866",546,0.28
+"facility_id","000971",512,0.26
+"facility_id","001028",509,0.26
+"facility_id","000943",495,0.25
+"facility_id","000397",477,0.24
+"facility_id","000339",436,0.22
+"facility_id","000938",426,0.22
+"facility_id","000704",424,0.21
+"facility_id","001635",411,0.21
+"facility_id","000727",377,0.19
+"facility_id","000039",367,0.19
+"facility_id","000379",355,0.18
+"facility_id","000085",352,0.18
+"facility_id","Redacted",348,0.18
+"facility_id","000484",333,0.17
+"facility_id","000583",321,0.16
+"facility_id","000330",308,0.16
+"facility_id","000393",304,0.15
+"facility_id","000158",276,0.14
+"facility_id","000574",261,0.13
+"facility_id","000128",192,0.1
+"facility_id","000324",186,0.09
+"facility_id","000990",170,0.09
+"facility_id","001153",166,0.08
+"facility_id","000798",121,0.06
+"facility_id","000752",55,0.03
+"facility_id","000098",12,0.01
+"facility_id","000989",12,0.01
+"facility_id","000676",9,0
+"facility_id","000207",7,0
+"facility_id","001169",2,0
+"facility_id","010139",2,0
+"facility_id","000292",1,0
+"facility_id","001309",1,0

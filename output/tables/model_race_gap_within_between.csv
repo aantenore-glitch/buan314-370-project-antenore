@@ -1,0 +1,9 @@
+"outcome","group","raw_gap","adjusted_gap_region","within_hospital_gap","share_within_hospital_pct","share_between_hospital_pct"
+"total_charges ($)","Hispanic (any race)",8169.16,1316.13,3440.1,42.1,57.9
+"total_charges ($)","Non-Hispanic Black",8963.64,5778.53,5743.89,64.1,35.9
+"total_charges ($)","Non-Hispanic Other/Multi",7702.98,1569.82,2177.46,28.3,71.7
+"total_charges ($)","Unknown ethnicity",5536.7,-158.7,2034.54,36.7,63.3
+"major_extreme_severity (prob.)","Hispanic (any race)",0.0571397,0.0408937,0.0337969,59.1,40.9
+"major_extreme_severity (prob.)","Non-Hispanic Black",0.0822784,0.0721501,0.0619316,75.3,24.7
+"major_extreme_severity (prob.)","Non-Hispanic Other/Multi",0.0385694,0.022967,0.0181929,47.2,52.8
+"major_extreme_severity (prob.)","Unknown ethnicity",0.0354185,0.0241946,0.0160175,45.2,54.8

@@ -1,0 +1,5 @@
+"model","cutoff","TP","FP","FN","TN","accuracy","recall","precision","specificity","predicted_positive_share","auc","fitted_below_0","fitted_above_1","min_fitted","max_fitted"
+"M2a_lpm_severity",0.5,1,0,23589,174389,0.8809,0,1,1,0,0.6123,0,0,0.014,0.5397
+"M2a_lpm_severity",0.1192,15888,88769,7702,85620,0.5127,0.6735,0.1518,0.491,0.5286,0.6123,0,0,0.014,0.5397
+"M2b_lpm_severity_facility",0.5,15,4,23575,174385,0.8809,6e-04,0.7895,1,1e-04,0.6726,320,2,-0.0235,1.0136
+"M2b_lpm_severity_facility",0.1192,15538,71800,8052,102589,0.5967,0.6587,0.1779,0.5883,0.4411,0.6726,320,2,-0.0235,1.0136

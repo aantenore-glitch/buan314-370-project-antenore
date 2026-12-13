@@ -1,0 +1,3 @@
+"comparison","outcome","r2_base","r2_fe","p_value"
+"M1b vs M1a (facility FE replaces region)","total_charges",0.16968558602965,0.314363968318454,0
+"M2b vs M2a (facility FE replaces region)","major_extreme_severity",0.0163940421337837,0.0420783013962581,0
