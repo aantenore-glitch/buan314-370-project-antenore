@@ -1,0 +1,11 @@
+\begin{table}[H]\centering\small
+\caption{Model fit (all deliveries, in-sample)}\label{tab:fit}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llrrrrr}\toprule
+Model & Outcome & $n$ & Parameters & $R^2$ & Adj. $R^2$ & RMSE \\ \midrule
+M1a: OLS, region & Total charges (\$) & 197,979 & 23 & 0.1697 & 0.1696 & \$25,127 \\
+M1b: OLS, facility FE & Total charges (\$) & 197,979 & 140 & 0.3144 & 0.3139 & \$22,833 \\
+M2a: LPM, region & Major/Extreme (0/1) & 197,979 & 23 & 0.0164 & 0.0163 & 0.3213 \\
+M2b: LPM, facility FE & Major/Extreme (0/1) & 197,979 & 140 & 0.0421 & 0.0414 & 0.3171 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Adding facility fixed effects improves both models (incremental $F$-test $p$ $<$ 0.001). Source: \texttt{model\_fit\_stats.csv}, \texttt{model\_facility\_fe\_ftests.csv}.
+\end{table}

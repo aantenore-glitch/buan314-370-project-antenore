@@ -1,0 +1,16 @@
+\begin{table}[H]\centering\footnotesize
+\caption{Model 1: OLS on raw total charges (\$). Reference groups: Non-Hispanic White, Private payer.}\label{tab:m1coef}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{M1a: region} & \multicolumn{3}{c}{M1b: facility FE} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Term & Estimate & (SE) [cluster SE] & $p$ (cluster) & Estimate & (SE) [cluster SE] & $p$ (cluster) \\ \midrule
+Non-Hispanic Black & +\$5,779 & (\$198) [\$1,339] & $<$0.001 & +\$5,744 & (\$189) [\$784] & $<$0.001 \\
+Hispanic (any race) & +\$1,316 & (\$169) [\$1,517] & 0.387 & +\$3,440 & (\$166) [\$677] & $<$0.001 \\
+Non-Hispanic Other/Multi & +\$1,570 & (\$175) [\$1,215] & 0.199 & +\$2,177 & (\$166) [\$581] & $<$0.001 \\
+Unknown ethnicity & $-$\$159 & (\$200) [\$1,485] & 0.915 & +\$2,035 & (\$201) [\$642] & 0.002 \\
+Medicaid & $-$\$2,217 & (\$128) [\$922] & 0.018 & $-$\$713 & (\$127) [\$316] & 0.026 \\
+Medicare & +\$3,076 & (\$702) [\$1,692] & 0.071 & +\$4,184 & (\$655) [\$1,442] & 0.004 \\
+Other government & $-$\$1,580 & (\$548) [\$1,166] & 0.178 & $-$\$514 & (\$537) [\$908] & 0.572 \\
+Self-pay or other & $-$\$504 & (\$635) [\$1,237] & 0.684 & +\$701 & (\$589) [\$854] & 0.413 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Conventional OLS standard errors in parentheses; facility-clustered (HC1) standard errors in brackets. Also controlled: age group, admission type, and region (M1a) or facility (M1b). Full table: \texttt{model\_coefficients.csv}.
+\end{table}

@@ -1,12 +1,351 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BUAN 314/370 Project — Antenore</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Childbirth Burden and Equity in New York State, 2022 | BUAN 314/370</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<style>
+  :root {
+    --surface: #ffffff; --surface-2: #f6f7f9; --border: #e3e5e8;
+    --ink: #191919; --ink-2: #555b63; --ink-3: #7a8089;
+    --blue: #257de0; --orange: #f47230; --blue-dark: #0e3d7e;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+         color: var(--ink); background: var(--surface-2); line-height: 1.5; }
+  header { background: var(--blue-dark); color: #fff; padding: 36px 24px 28px; }
+  header .wrap, main { max-width: 1120px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.2; }
+  header p { margin: 0; color: #d6e6fb; max-width: 820px; }
+  header .meta { margin-top: 12px; font-size: 13px; color: #b9d3f5; }
+  main { padding: 24px; }
+  section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 22px 24px; margin-bottom: 22px; }
+  h2 { margin: 0 0 4px; font-size: 21px; }
+  .lede { margin: 0 0 16px; color: var(--ink-2); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .kpi { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+  .kpi .label { font-size: 13px; color: var(--ink-2); }
+  .kpi .value { font-size: 26px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .kpi .sub { font-size: 13px; color: var(--ink-3); }
+  .controls { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin: 4px 0 10px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: var(--surface); padding: 7px 13px; font: inherit; font-size: 14px; color: var(--ink-2); cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--border); }
+  .seg button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  .seg button:focus-visible, input[type=range]:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .ctl-label { font-size: 13px; color: var(--ink-2); margin-right: 6px; }
+  .chart { width: 100%; min-height: 380px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 7px 9px; border-bottom: 1px solid var(--border); }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 12.5px; color: var(--ink-2); font-weight: 600; background: var(--surface-2); }
+  tr.total td { font-weight: 700; }
+  td.up { color: #1757ac; } td.down { color: #b8461b; }
+  .slider-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 6px 0 4px; }
+  .slider-row input[type=range] { width: 340px; accent-color: var(--blue); }
+  .slider-value { font-size: 22px; font-weight: 700; min-width: 64px; }
+  .note { font-size: 13px; color: var(--ink-3); margin-top: 10px; }
+  .callout { border-left: 4px solid var(--blue); background: #f2f7fe; padding: 10px 14px; border-radius: 6px; margin: 10px 0 0; font-size: 14.5px; }
+  ul.links { columns: 2; padding-left: 18px; margin: 6px 0 0; }
+  @media (max-width: 700px) { ul.links { columns: 1; } }
+  a { color: #1b64be; }
+  footer { max-width: 1120px; margin: 0 auto; padding: 0 24px 30px; font-size: 12.5px; color: var(--ink-3); }
+  .sr-only { position: absolute; left: -9999px; }
+</style>
 </head>
 <body>
-  <h1>BUAN 314/370 Project — Antenore</h1>
-  <p>Project summary and key findings will go here.</p>
+<header><div class="wrap">
+  <h1>Who bears the burden of childbirth in New York State?</h1>
+  <p>Charges, complications and a $10 million quality-improvement grant across New York's 2022 inpatient deliveries, prepared for the State Medicaid Health Equity Director.</p>
+  <p class="meta" id="metaLine"></p>
+</div></header>
+
+<main>
+<section aria-labelledby="kpi-h">
+  <h2 id="kpi-h">Headline findings</h2>
+  <p class="lede">Non-Hispanic White deliveries are the comparison group throughout.</p>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section aria-labelledby="explore-h">
+  <h2 id="explore-h">Explore the disparities</h2>
+  <p class="lede">Pick a grouping and an outcome. Hover over a bar for the delivery count and the 95% confidence interval.</p>
+  <div class="controls">
+    <div><span class="ctl-label">Group by</span>
+      <div class="seg" role="group" aria-label="Group by" id="dimSeg">
+        <button data-v="race" aria-pressed="true">Race/ethnicity</button><button data-v="payer" aria-pressed="false">Primary payer</button><button data-v="region" aria-pressed="false">NY region</button>
+      </div></div>
+    <div><span class="ctl-label">Outcome</span>
+      <div class="seg" role="group" aria-label="Outcome" id="measSeg">
+        <button data-v="charges" aria-pressed="true">Charges (mean and median)</button><button data-v="severity" aria-pressed="false">Major/Extreme rate</button>
+      </div></div>
+  </div>
+  <div id="exploreChart" class="chart" role="img" aria-label="Bar chart of the selected outcome by the selected grouping"></div>
+  <p class="note" id="exploreNote"></p>
+</section>
+
+<section aria-labelledby="payer-h">
+  <h2 id="payer-h">The racial gap holds within each payer</h2>
+  <p class="lede">Major/Extreme severity rate and mean charges by race/ethnicity, within Medicaid and within private insurance, which together cover most deliveries.</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Within-payer outcome" id="wpSeg">
+      <button data-v="severity_rate_pct" aria-pressed="true">Major/Extreme rate</button><button data-v="mean_charges" aria-pressed="false">Mean charges</button>
+    </div>
+  </div>
+  <div id="withinPayerChart" class="chart" role="img" aria-label="Grouped bar chart of outcome by race/ethnicity within Medicaid and Private payers"></div>
+</section>
+
+<section aria-labelledby="sim-h">
+  <h2 id="sim-h">$10M grant allocation simulator</h2>
+  <p class="lede">Funds follow each facility's predicted Major/Extreme delivery volume (Model 2a). <em>Priority facilities</em> serve deliveries that are at least 50% Medicaid and at least 50% women of color among patients with known race/ethnicity. Move the slider to change the minimum share of the grant reserved for them.</p>
+  <div class="slider-row">
+    <label for="shareSlider" class="ctl-label">Minimum share to priority facilities</label>
+    <input type="range" id="shareSlider" min="50" max="80" step="1" value="60" aria-describedby="sliderHelp">
+    <span class="slider-value" id="shareValue">60%</span>
+  </div>
+  <p class="note" id="sliderHelp"></p>
+  <div class="grid2">
+    <div id="simChart" class="chart" role="img" aria-label="Bar chart of grant dollars by region under the selected rule compared with the approved 60% rule"></div>
+    <div>
+      <table aria-label="Allocation by region">
+        <thead><tr><th>Region</th><th>Priority / all facilities</th><th>Allocation</th><th>vs. approved 60%</th></tr></thead>
+        <tbody id="simTable"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="callout" id="simCallout"></div>
+</section>
+
+<section aria-labelledby="model-h">
+  <h2 id="model-h">What the predictive models show</h2>
+  <p class="lede">All four models use every delivery (no train/test split, no class weights) and admission-time predictors only: race/ethnicity, primary payer, age group, admission type, and region or facility. Charges are modelled on the raw dollar scale.</p>
+  <div class="grid2">
+    <div>
+      <table aria-label="Model fit">
+        <thead><tr><th>Model</th><th>Outcome</th><th>Parameters</th><th>R&sup2;</th></tr></thead>
+        <tbody id="fitTable"></tbody>
+      </table>
+      <h3 style="font-size:16px;margin:18px 0 6px">Key coefficients (vs. Non-Hispanic White; vs. Private payer)</h3>
+      <table aria-label="Key coefficients">
+        <thead><tr><th>Term</th><th>Charges, M1a</th><th>Charges, M1b (FE)</th><th>Severity, M2a</th><th>Severity, M2b (FE)</th></tr></thead>
+        <tbody id="coefTable"></tbody>
+      </table>
+      <p class="note">&dagger; Not significant at 5% with facility-clustered standard errors (M1a/M2a). Severity effects are in percentage points.</p>
+    </div>
+    <div>
+      <div id="gapChart" class="chart" role="img" aria-label="Raw versus within-hospital racial gaps for charges and severity"></div>
+    </div>
+  </div>
+  <div class="callout" id="classCallout"></div>
+</section>
+
+<section aria-labelledby="files-h">
+  <h2 id="files-h">Report, code and data</h2>
+  <ul class="links" id="links"></ul>
+</section>
+</main>
+<footer id="footer"></footer>
+
+<script>
+const DATA = /*DATA_START*/{"generated_from":"output/tables/ (scripts 04_eda.R, 05_models.R, 06_build_web_data.R)","overall":[{"n":197979,"mean_charges":32811.27,"median_charges":28620.07,"severity_rate_pct":11.92}],"race":[{"level":"Non-Hispanic White","n":86041,"mean_charges":28461.49,"median_charges":24401.41,"severity_rate_pct":8.93,"severity_ci_low_pct":8.74,"severity_ci_high_pct":9.12},{"level":"Hispanic (any race)","n":39656,"mean_charges":36630.65,"median_charges":31742.49,"severity_rate_pct":14.64,"severity_ci_low_pct":14.3,"severity_ci_high_pct":14.99},{"level":"Non-Hispanic Black","n":21163,"mean_charges":37425.13,"median_charges":31542.69,"severity_rate_pct":17.16,"severity_ci_low_pct":16.65,"severity_ci_high_pct":17.67},{"level":"Non-Hispanic Other/Multi","n":29766,"mean_charges":36164.47,"median_charges":32091.76,"severity_rate_pct":12.79,"severity_ci_low_pct":12.41,"severity_ci_high_pct":13.17},{"level":"Unknown ethnicity","n":21353,"mean_charges":33998.19,"median_charges":28679.92,"severity_rate_pct":12.47,"severity_ci_low_pct":12.03,"severity_ci_high_pct":12.91}],"payer":[{"level":"Medicaid","n":97022,"mean_charges":32665.69,"median_charges":28238.5,"severity_rate_pct":12.46,"severity_ci_low_pct":12.25,"severity_ci_high_pct":12.67},{"level":"Private","n":95643,"mean_charges":33476.13,"median_charges":29786.3,"severity_rate_pct":11.46,"severity_ci_low_pct":11.26,"severity_ci_high_pct":11.66},{"level":"Medicare","n":1379,"mean_charges":29157.79,"median_charges":18873.13,"severity_rate_pct":16.82,"severity_ci_low_pct":14.85,"severity_ci_high_pct":18.8},{"level":"Other government","n":2247,"mean_charges":18392.81,"median_charges":12783.5,"severity_rate_pct":6.45,"severity_ci_low_pct":5.44,"severity_ci_high_pct":7.47},{"level":"Self-pay or other","n":1688,"mean_charges":25686.37,"median_charges":17972.33,"severity_rate_pct":9.6,"severity_ci_low_pct":8.19,"severity_ci_high_pct":11}],"region":[{"level":"New York City","n":95331,"mean_charges":40381.43,"median_charges":34199.44,"severity_rate_pct":14.24,"severity_ci_low_pct":14.02,"severity_ci_high_pct":14.46},{"level":"Long Island","n":29036,"mean_charges":38696.94,"median_charges":32875.5,"severity_rate_pct":13.9,"severity_ci_low_pct":13.51,"severity_ci_high_pct":14.3},{"level":"Hudson Valley","n":20838,"mean_charges":35004.82,"median_charges":28502.02,"severity_rate_pct":8.13,"severity_ci_low_pct":7.76,"severity_ci_high_pct":8.5},{"level":"Western NY","n":13520,"mean_charges":15844.3,"median_charges":12195.44,"severity_rate_pct":7.48,"severity_ci_low_pct":7.03,"severity_ci_high_pct":7.92},{"level":"Central NY","n":12692,"mean_charges":14009.95,"median_charges":11389.1,"severity_rate_pct":6.91,"severity_ci_low_pct":6.47,"severity_ci_high_pct":7.35},{"level":"Capital/Adirondack","n":11875,"mean_charges":17645.38,"median_charges":15757.26,"severity_rate_pct":7.24,"severity_ci_low_pct":6.78,"severity_ci_high_pct":7.71},{"level":"Finger Lakes","n":11875,"mean_charges":12897.52,"median_charges":10681.92,"severity_rate_pct":10.86,"severity_ci_low_pct":10.3,"severity_ci_high_pct":11.42},{"level":"Southern Tier","n":2464,"mean_charges":12146.42,"median_charges":9452.15,"severity_rate_pct":6.37,"severity_ci_low_pct":5.41,"severity_ci_high_pct":7.34},{"level":"Redacted","n":348,"mean_charges":24860.05,"median_charges":19899.96,"severity_rate_pct":26.15,"severity_ci_low_pct":21.53,"severity_ci_high_pct":30.77}],"method":[{"level":"Vaginal","n":130155,"mean_charges":26746.2,"median_charges":25039.19,"severity_rate_pct":9.59,"severity_ci_low_pct":9.43,"severity_ci_high_pct":9.75},{"level":"Cesarean","n":67824,"mean_charges":44450.22,"median_charges":38585.68,"severity_rate_pct":16.39,"severity_ci_low_pct":16.11,"severity_ci_high_pct":16.67}],"admission":[{"level":"Elective","n":92707,"mean_charges":31568.43,"median_charges":27767.3,"severity_rate_pct":11.12,"severity_ci_low_pct":10.91,"severity_ci_high_pct":11.32},{"level":"Emergency","n":57211,"mean_charges":39300.1,"median_charges":33619.27,"severity_rate_pct":14.66,"severity_ci_low_pct":14.37,"severity_ci_high_pct":14.95},{"level":"Urgent","n":47856,"mean_charges":27426.3,"median_charges":22903.65,"severity_rate_pct":10.17,"severity_ci_low_pct":9.9,"severity_ci_high_pct":10.44},{"level":"Other or not available","n":205,"mean_charges":41064.51,"median_charges":32562.86,"severity_rate_pct":16.1,"severity_ci_low_pct":11.07,"severity_ci_high_pct":21.13}],"race_by_payer":[{"race_ethnicity":"Non-Hispanic White","payer":"Medicaid","n":27724,"mean_charges":26685.01,"severity_rate_pct":7.81},{"race_ethnicity":"Hispanic (any race)","payer":"Medicaid","n":30126,"mean_charges":35867.59,"severity_rate_pct":14.62},{"race_ethnicity":"Non-Hispanic Black","payer":"Medicaid","n":12854,"mean_charges":34451.92,"severity_rate_pct":16.7},{"race_ethnicity":"Non-Hispanic Other/Multi","payer":"Medicaid","n":14633,"mean_charges":34017.25,"severity_rate_pct":12.31},{"race_ethnicity":"Unknown ethnicity","payer":"Medicaid","n":11685,"mean_charges":34942.96,"severity_rate_pct":13.46},{"race_ethnicity":"Non-Hispanic White","payer":"Private","n":55498,"mean_charges":29847.84,"severity_rate_pct":9.51},{"race_ethnicity":"Hispanic (any race)","payer":"Private","n":8878,"mean_charges":39738.95,"severity_rate_pct":14.86},{"race_ethnicity":"Non-Hispanic Black","payer":"Private","n":7607,"mean_charges":42807.19,"severity_rate_pct":18.05},{"race_ethnicity":"Non-Hispanic Other/Multi","payer":"Private","n":14541,"mean_charges":38797.57,"severity_rate_pct":13.42},{"race_ethnicity":"Unknown ethnicity","payer":"Private","n":9119,"mean_charges":33191.09,"severity_rate_pct":11.4}],"fit":[{"model":"M1a_ols_charges","outcome":"total_charges","n":197979,"parameters":23,"r_squared":0.16969,"adj_r_squared":0.16959,"rmse":25127.3575},{"model":"M1b_ols_charges_facility","outcome":"total_charges","n":197979,"parameters":140,"r_squared":0.31436,"adj_r_squared":0.31388,"rmse":22833.4926},{"model":"M2a_lpm_severity","outcome":"major_extreme_severity","n":197979,"parameters":23,"r_squared":0.01639,"adj_r_squared":0.01628,"rmse":0.3213},{"model":"M2b_lpm_severity_facility","outcome":"major_extreme_severity","n":197979,"parameters":140,"r_squared":0.04208,"adj_r_squared":0.04141,"rmse":0.3171}],"coefficients":[{"model":"M1a_ols_charges","term":"race_ethnicityHispanic (any race)","estimate":1316.13,"se":168.973,"p":6.78676e-15,"se_cluster_facility":1516.54,"p_cluster_facility":0.387138},{"model":"M1a_ols_charges","term":"race_ethnicityNon-Hispanic Black","estimate":5778.53,"se":198.28,"p":2.52557e-186,"se_cluster_facility":1338.78,"p_cluster_facility":3.196e-05},{"model":"M1a_ols_charges","term":"race_ethnicityNon-Hispanic Other/Multi","estimate":1569.82,"se":174.8,"p":2.71482e-19,"se_cluster_facility":1214.54,"p_cluster_facility":0.198562},{"model":"M1a_ols_charges","term":"race_ethnicityUnknown ethnicity","estimate":-158.7,"se":199.972,"p":0.427424,"se_cluster_facility":1485.36,"p_cluster_facility":0.915085},{"model":"M1a_ols_charges","term":"payerMedicaid","estimate":-2216.66,"se":127.592,"p":1.48119e-67,"se_cluster_facility":922.205,"p_cluster_facility":0.0177004},{"model":"M1a_ols_charges","term":"payerMedicare","estimate":3076.23,"se":702.157,"p":1.18136e-05,"se_cluster_facility":1691.67,"p_cluster_facility":0.0713887},{"model":"M1a_ols_charges","term":"payerOther government","estimate":-1580.01,"se":547.604,"p":0.00391072,"se_cluster_facility":1165.52,"p_cluster_facility":0.177663},{"model":"M1a_ols_charges","term":"payerSelf-pay or other","estimate":-504.066,"se":635.149,"p":0.427419,"se_cluster_facility":1236.7,"p_cluster_facility":0.684271},{"model":"M1b_ols_charges_facility","term":"race_ethnicityHispanic (any race)","estimate":3440.1,"se":166.304,"p":5.88716e-95,"se_cluster_facility":677.36,"p_cluster_facility":1.3454e-06},{"model":"M1b_ols_charges_facility","term":"race_ethnicityNon-Hispanic Black","estimate":5743.89,"se":188.939,"p":1.58107e-202,"se_cluster_facility":783.573,"p_cluster_facility":2.51087e-11},{"model":"M1b_ols_charges_facility","term":"race_ethnicityNon-Hispanic Other/Multi","estimate":2177.46,"se":165.829,"p":2.27858e-39,"se_cluster_facility":580.513,"p_cluster_facility":0.0002683},{"model":"M1b_ols_charges_facility","term":"race_ethnicityUnknown ethnicity","estimate":2034.54,"se":201.059,"p":4.60856e-24,"se_cluster_facility":641.779,"p_cluster_facility":0.00191639},{"model":"M1b_ols_charges_facility","term":"payerMedicaid","estimate":-713.188,"se":126.669,"p":1.80122e-08,"se_cluster_facility":315.997,"p_cluster_facility":0.0257475},{"model":"M1b_ols_charges_facility","term":"payerMedicare","estimate":4184.09,"se":654.651,"p":1.64819e-10,"se_cluster_facility":1442.19,"p_cluster_facility":0.00439401},{"model":"M1b_ols_charges_facility","term":"payerOther government","estimate":-513.624,"se":537.324,"p":0.339127,"se_cluster_facility":907.558,"p_cluster_facility":0.572448},{"model":"M1b_ols_charges_facility","term":"payerSelf-pay or other","estimate":701.073,"se":588.881,"p":0.233844,"se_cluster_facility":854.363,"p_cluster_facility":0.413448},{"model":"M2a_lpm_severity","term":"race_ethnicityHispanic (any race)","estimate":0.0408937,"se":0.00216066,"p":8.12475e-80,"se_cluster_facility":0.00865218,"p_cluster_facility":6.05176e-06},{"model":"M2a_lpm_severity","term":"race_ethnicityNon-Hispanic Black","estimate":0.0721501,"se":0.0025354,"p":9.12284e-178,"se_cluster_facility":0.00741543,"p_cluster_facility":5.33949e-17},{"model":"M2a_lpm_severity","term":"race_ethnicityNon-Hispanic Other/Multi","estimate":0.022967,"se":0.00223517,"p":9.23947e-25,"se_cluster_facility":0.00553367,"p_cluster_facility":6.09109e-05},{"model":"M2a_lpm_severity","term":"race_ethnicityUnknown ethnicity","estimate":0.0241946,"se":0.00255704,"p":3.05402e-21,"se_cluster_facility":0.00714697,"p_cluster_facility":0.000950569},{"model":"M2a_lpm_severity","term":"payerMedicaid","estimate":-0.00336038,"se":0.00163152,"p":0.0394315,"se_cluster_facility":0.00503124,"p_cluster_facility":0.505427},{"model":"M2a_lpm_severity","term":"payerMedicare","estimate":0.0623591,"se":0.00897847,"p":3.78535e-12,"se_cluster_facility":0.0139859,"p_cluster_facility":1.8129e-05},{"model":"M2a_lpm_severity","term":"payerOther government","estimate":-0.0192553,"se":0.0070022,"p":0.00596195,"se_cluster_facility":0.0078236,"p_cluster_facility":0.0152123},{"model":"M2a_lpm_severity","term":"payerSelf-pay or other","estimate":-0.00361158,"se":0.00812165,"p":0.656547,"se_cluster_facility":0.0117879,"p_cluster_facility":0.759825},{"model":"M2b_lpm_severity_facility","term":"race_ethnicityHispanic (any race)","estimate":0.0337969,"se":0.0023094,"p":1.7951e-48,"se_cluster_facility":0.00653499,"p_cluster_facility":8.94959e-07},{"model":"M2b_lpm_severity_facility","term":"race_ethnicityNon-Hispanic Black","estimate":0.0619316,"se":0.00262373,"p":5.14481e-123,"se_cluster_facility":0.00675369,"p_cluster_facility":1.20662e-15},{"model":"M2b_lpm_severity_facility","term":"race_ethnicityNon-Hispanic Other/Multi","estimate":0.0181929,"se":0.0023028,"p":2.79552e-15,"se_cluster_facility":0.00462196,"p_cluster_facility":0.000136612},{"model":"M2b_lpm_severity_facility","term":"race_ethnicityUnknown ethnicity","estimate":0.0160175,"se":0.00279204,"p":9.65943e-09,"se_cluster_facility":0.0046712,"p_cluster_facility":0.00082113},{"model":"M2b_lpm_severity_facility","term":"payerMedicaid","estimate":0.00726565,"se":0.00175901,"p":3.62067e-05,"se_cluster_facility":0.00288545,"p_cluster_facility":0.0130647},{"model":"M2b_lpm_severity_facility","term":"payerMedicare","estimate":0.0579916,"se":0.0090909,"p":1.78548e-10,"se_cluster_facility":0.0133435,"p_cluster_facility":2.84149e-05},{"model":"M2b_lpm_severity_facility","term":"payerOther government","estimate":-0.00461709,"se":0.00746162,"p":0.536063,"se_cluster_facility":0.00686733,"p_cluster_facility":0.502616},{"model":"M2b_lpm_severity_facility","term":"payerSelf-pay or other","estimate":0.0116956,"se":0.00817757,"p":0.152658,"se_cluster_facility":0.00793433,"p_cluster_facility":0.14298}],"gaps":[{"outcome":"total_charges ($)","group":"Hispanic (any race)","raw_gap":8169.16,"adjusted_gap_region":1316.13,"within_hospital_gap":3440.1,"share_within_hospital_pct":42.1,"share_between_hospital_pct":57.9},{"outcome":"total_charges ($)","group":"Non-Hispanic Black","raw_gap":8963.64,"adjusted_gap_region":5778.53,"within_hospital_gap":5743.89,"share_within_hospital_pct":64.1,"share_between_hospital_pct":35.9},{"outcome":"total_charges ($)","group":"Non-Hispanic Other/Multi","raw_gap":7702.98,"adjusted_gap_region":1569.82,"within_hospital_gap":2177.46,"share_within_hospital_pct":28.3,"share_between_hospital_pct":71.7},{"outcome":"total_charges ($)","group":"Unknown ethnicity","raw_gap":5536.7,"adjusted_gap_region":-158.7,"within_hospital_gap":2034.54,"share_within_hospital_pct":36.7,"share_between_hospital_pct":63.3},{"outcome":"major_extreme_severity (prob.)","group":"Hispanic (any race)","raw_gap":0.0571397,"adjusted_gap_region":0.0408937,"within_hospital_gap":0.0337969,"share_within_hospital_pct":59.1,"share_between_hospital_pct":40.9},{"outcome":"major_extreme_severity (prob.)","group":"Non-Hispanic Black","raw_gap":0.0822784,"adjusted_gap_region":0.0721501,"within_hospital_gap":0.0619316,"share_within_hospital_pct":75.3,"share_between_hospital_pct":24.7},{"outcome":"major_extreme_severity (prob.)","group":"Non-Hispanic Other/Multi","raw_gap":0.0385694,"adjusted_gap_region":0.022967,"within_hospital_gap":0.0181929,"share_within_hospital_pct":47.2,"share_between_hospital_pct":52.8},{"outcome":"major_extreme_severity (prob.)","group":"Unknown ethnicity","raw_gap":0.0354185,"adjusted_gap_region":0.0241946,"within_hospital_gap":0.0160175,"share_within_hospital_pct":45.2,"share_between_hospital_pct":54.8}],"classification":[{"model":"M2a_lpm_severity","cutoff":0.5,"TP":1,"FP":0,"FN":23589,"TN":174389,"accuracy":0.8809,"recall":0,"precision":1,"specificity":1,"predicted_positive_share":0,"auc":0.6123,"fitted_below_0":0,"fitted_above_1":0,"min_fitted":0.014,"max_fitted":0.5397},{"model":"M2a_lpm_severity","cutoff":0.1192,"TP":15888,"FP":88769,"FN":7702,"TN":85620,"accuracy":0.5127,"recall":0.6735,"precision":0.1518,"specificity":0.491,"predicted_positive_share":0.5286,"auc":0.6123,"fitted_below_0":0,"fitted_above_1":0,"min_fitted":0.014,"max_fitted":0.5397},{"model":"M2b_lpm_severity_facility","cutoff":0.5,"TP":15,"FP":4,"FN":23575,"TN":174385,"accuracy":0.8809,"recall":0.0006,"precision":0.7895,"specificity":1,"predicted_positive_share":0.0001,"auc":0.6726,"fitted_below_0":320,"fitted_above_1":2,"min_fitted":-0.0235,"max_fitted":1.0136},{"model":"M2b_lpm_severity_facility","cutoff":0.1192,"TP":15538,"FP":71800,"FN":8052,"TN":102589,"accuracy":0.5967,"recall":0.6587,"precision":0.1779,"specificity":0.5883,"predicted_positive_share":0.4411,"auc":0.6726,"fitted_below_0":320,"fitted_above_1":2,"min_fitted":-0.0235,"max_fitted":1.0136}],"diagnostics":[{"metric":"Residual mean","value":-4.40525e-13},{"metric":"Residual SD","value":25127.4},{"metric":"Residual skewness","value":10.8509},{"metric":"Max |standardized residual|","value":57.0111},{"metric":"Standardized residuals beyond +/-3 (count)","value":1988},{"metric":"Cook's distance > 4/n (count)","value":3871},{"metric":"Max Cook's distance","value":0.0956807},{"metric":"Max leverage","value":0.0102834},{"metric":"Deliveries with charges > $500k","value":62},{"metric":"> $500k: mean residual ($)","value":646887},{"metric":"> $500k: share of residual sum of squares (%)","value":22.5271},{"metric":"> $500k: count with Cook's distance > 4/n","value":62},{"metric":"> $500k: max Cook's distance","value":0.0956807},{"metric":"> $500k: share of all deliveries (%)","value":0.0313165}],"sensitivity":[{"term":"race_ethnicityHispanic (any race)","M1a_all_rows":1316.1,"M1a_without_62_over_500k":1382.1,"log_model_pct_effect":3.7191},{"term":"race_ethnicityNon-Hispanic Black","M1a_all_rows":5778.5,"M1a_without_62_over_500k":5750.5,"log_model_pct_effect":15.869},{"term":"race_ethnicityNon-Hispanic Other/Multi","M1a_all_rows":1569.8,"M1a_without_62_over_500k":1703.4,"log_model_pct_effect":5.281},{"term":"race_ethnicityUnknown ethnicity","M1a_all_rows":-158.7,"M1a_without_62_over_500k":-310.22,"log_model_pct_effect":-0.6432},{"term":"payerMedicaid","M1a_all_rows":-2216.7,"M1a_without_62_over_500k":-2233.3,"log_model_pct_effect":-6.0191},{"term":"R-squared","M1a_all_rows":0.16969,"M1a_without_62_over_500k":0.20499,"log_model_pct_effect":0.45139}],"allocation":{"budget":10000000,"proportional_share":0.343775164830153,"approved_share":0.6,"regions":[{"region":"New York City","facilities":41,"priority_facilities":28,"predicted_priority":6044.089947,"predicted_nonpriority":7531.121638},{"region":"Long Island","facilities":13,"priority_facilities":6,"predicted_priority":1151.663108,"predicted_nonpriority":2883.125305},{"region":"Hudson Valley","facilities":19,"priority_facilities":8,"predicted_priority":587.183633,"predicted_nonpriority":1106.816366},{"region":"Finger Lakes","facilities":10,"priority_facilities":1,"predicted_priority":193.030804,"predicted_nonpriority":1096.969196},{"region":"Central NY","facilities":14,"priority_facilities":1,"predicted_priority":102.405106,"predicted_nonpriority":774.594895},{"region":"Western NY","facilities":14,"priority_facilities":0,"predicted_priority":0,"predicted_nonpriority":1011},{"region":"Capital/Adirondack","facilities":11,"priority_facilities":0,"predicted_priority":0,"predicted_nonpriority":860.000001},{"region":"Southern Tier","facilities":3,"priority_facilities":0,"predicted_priority":0,"predicted_nonpriority":157}],"table":[{"region":"New York City","facilities":41,"priority_facilities":28,"deliveries":95346,"observed_major_extreme":13577,"predicted_major_extreme":13575.21,"medicaid_share_pct":56.53,"alloc_proportional":5776931.61,"alloc_constrained":6442608.62,"alloc_to_priority":4489089.76,"share_of_budget_pct":64.43,"dollars_per_predicted_case":474.59},{"region":"Long Island","facilities":13,"priority_facilities":6,"deliveries":29021,"observed_major_extreme":4033,"predicted_major_extreme":4034.79,"medicaid_share_pct":37.38,"alloc_proportional":1717004.3,"alloc_constrained":1603229.66,"alloc_to_priority":855367.66,"share_of_budget_pct":16.03,"dollars_per_predicted_case":397.35},{"region":"Hudson Valley","facilities":19,"priority_facilities":8,"deliveries":20838,"observed_major_extreme":1694,"predicted_major_extreme":1694,"medicaid_share_pct":49.8,"alloc_proportional":720881.74,"alloc_constrained":723215.51,"alloc_to_priority":436115.29,"share_of_budget_pct":7.23,"dollars_per_predicted_case":426.93},{"region":"Finger Lakes","facilities":10,"priority_facilities":1,"deliveries":11875,"observed_major_extreme":1290,"predicted_major_extreme":1290,"medicaid_share_pct":44.85,"alloc_proportional":548959.53,"alloc_constrained":427914.51,"alloc_to_priority":143368.58,"share_of_budget_pct":4.28,"dollars_per_predicted_case":331.72},{"region":"Central NY","facilities":14,"priority_facilities":1,"deliveries":12692,"observed_major_extreme":877,"predicted_major_extreme":877,"medicaid_share_pct":44.9,"alloc_proportional":373207.37,"alloc_constrained":276983.07,"alloc_to_priority":76058.71,"share_of_budget_pct":2.77,"dollars_per_predicted_case":315.83},{"region":"Western NY","facilities":14,"priority_facilities":0,"deliveries":13520,"observed_major_extreme":1011,"predicted_major_extreme":1011,"medicaid_share_pct":45.15,"alloc_proportional":430231.07,"alloc_constrained":262246.14,"alloc_to_priority":0,"share_of_budget_pct":2.62,"dollars_per_predicted_case":259.39},{"region":"Capital/Adirondack","facilities":11,"priority_facilities":0,"deliveries":11875,"observed_major_extreme":860,"predicted_major_extreme":860,"medicaid_share_pct":35.17,"alloc_proportional":365973.02,"alloc_constrained":223077.82,"alloc_to_priority":0,"share_of_budget_pct":2.23,"dollars_per_predicted_case":259.39},{"region":"Southern Tier","facilities":3,"priority_facilities":0,"deliveries":2464,"observed_major_extreme":157,"predicted_major_extreme":157,"medicaid_share_pct":14.61,"alloc_proportional":66811.35,"alloc_constrained":40724.67,"alloc_to_priority":0,"share_of_budget_pct":0.41,"dollars_per_predicted_case":259.39},{"region":"Total","facilities":125,"priority_facilities":44,"deliveries":197631,"observed_major_extreme":23499,"predicted_major_extreme":23499,"medicaid_share_pct":48.98,"alloc_proportional":10000000,"alloc_constrained":10000000,"alloc_to_priority":6000000,"share_of_budget_pct":100,"dollars_per_predicted_case":425.55}]}}/*DATA_END*/;
+const REPO = "https://github.com/aantenore-glitch/buan314-370-project-antenore";
+const BLUE = "#257de0", ORANGE = "#f47230", INK = "#191919", INK2 = "#555b63", GRID = "#e9ebee";
+
+const fmtUSD = (x, d = 0) => "$" + Number(x).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const fmtInt = x => Number(x).toLocaleString("en-US");
+const fmtPct = (x, d = 1) => Number(x).toFixed(d) + "%";
+const fmtM = x => "$" + (x / 1e6).toFixed(2) + "M";
+const byLevel = (rows, l) => rows.find(r => r.level === l);
+const layoutBase = (extra = {}) => Object.assign({
+  margin: {l: 190, r: 30, t: 10, b: 50}, paper_bgcolor: "#fff", plot_bgcolor: "#fff",
+  font: {family: "-apple-system, Segoe UI, Roboto, Arial, sans-serif", size: 13, color: INK},
+  xaxis: {gridcolor: GRID, zeroline: false}, yaxis: {automargin: true},
+  legend: {orientation: "h", x: 0, y: 1.08}, hoverlabel: {bgcolor: "#fff", bordercolor: "#ccc", font: {color: INK}},
+  bargap: 0.28
+}, extra);
+const config = {displayModeBar: false, responsive: true};
+
+// ---------- KPIs ----------
+(function kpis() {
+  const W = byLevel(DATA.race, "Non-Hispanic White"), B = byLevel(DATA.race, "Non-Hispanic Black");
+  const gc = DATA.gaps.find(g => g.group === "Non-Hispanic Black" && g.outcome.startsWith("total_charges"));
+  const gs = DATA.gaps.find(g => g.group === "Non-Hispanic Black" && g.outcome.startsWith("major"));
+  const t = DATA.allocation.table.find(r => r.region === "Total");
+  const o = DATA.overall[0];
+  const cards = [
+    ["Deliveries analysed", fmtInt(o.n), "NY inpatient deliveries, 2022 (APR DRG 539, 540, 541, 542, 560)"],
+    ["Mean charges: Black vs. White", fmtUSD(B.mean_charges) + " vs " + fmtUSD(W.mean_charges), "Non-Hispanic Black vs. Non-Hispanic White deliveries"],
+    ["Major/Extreme severity: Black vs. White", fmtPct(B.severity_rate_pct) + " vs " + fmtPct(W.severity_rate_pct), "Share of deliveries with Major or Extreme APR severity"],
+    ["Black–White gap within the same hospital", Math.round(gc.share_within_hospital_pct) + "% / " + Math.round(gs.share_within_hospital_pct) + "%", "Share of the raw charge / severity gap that remains with facility fixed effects"],
+    ["Grant to high-need facilities", fmtM(t.alloc_to_priority).replace(".00M", ".0M") + " of " + fmtM(DATA.allocation.budget).replace(".00M", "M"), t.priority_facilities + " of " + t.facilities + " facilities meet the Medicaid and women-of-color test"],
+    ["All deliveries", fmtUSD(o.mean_charges) + " | " + fmtPct(o.severity_rate_pct), "Mean charges | Major/Extreme rate"]
+  ];
+  document.getElementById("kpis").innerHTML = cards.map(c =>
+    `<div class="kpi"><div class="label">${c[0]}</div><div class="value">${c[1]}</div><div class="sub">${c[2]}</div></div>`).join("");
+  document.getElementById("metaLine").textContent =
+    `Source: NYSDOH SPARCS De-Identified Hospital Inpatient Discharges 2022 (Health Data NY, dataset 5dtw-tffi). N = ${fmtInt(o.n)} deliveries.`;
+})();
+
+// ---------- Explore chart ----------
+const state = {dim: "race", meas: "charges", wp: "severity_rate_pct"};
+function segInit(id, key, onChange) {
+  const seg = document.getElementById(id);
+  seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    state[key] = b.dataset.v; onChange();
+  }));
+}
+function drawExplore() {
+  const rows = DATA[state.dim].slice().reverse();
+  const labels = rows.map(r => r.level);
+  let traces, xTitle;
+  if (state.meas === "charges") {
+    traces = [
+      {type: "bar", orientation: "h", name: "Mean", y: labels, x: rows.map(r => r.mean_charges), marker: {color: BLUE},
+       text: rows.map(r => fmtUSD(r.mean_charges)), textposition: "outside", cliponaxis: false,
+       customdata: rows.map(r => fmtInt(r.n)), hovertemplate: "%{y}<br>Mean charges: %{text}<br>Deliveries: %{customdata}<extra></extra>"},
+      {type: "bar", orientation: "h", name: "Median", y: labels, x: rows.map(r => r.median_charges), marker: {color: ORANGE},
+       text: rows.map(r => fmtUSD(r.median_charges)), textposition: "outside", cliponaxis: false,
+       customdata: rows.map(r => fmtInt(r.n)), hovertemplate: "%{y}<br>Median charges: %{text}<br>Deliveries: %{customdata}<extra></extra>"}];
+    xTitle = "Total charges per delivery (USD)";
+  } else {
+    traces = [{type: "bar", orientation: "h", name: "Major/Extreme rate", y: labels, x: rows.map(r => r.severity_rate_pct),
+      marker: {color: BLUE}, text: rows.map(r => fmtPct(r.severity_rate_pct)), textposition: "inside", insidetextanchor: "start",
+      textfont: {color: "#fff"}, error_x: {type: "data", symmetric: false, array: rows.map(r => r.severity_ci_high_pct - r.severity_rate_pct),
+                arrayminus: rows.map(r => r.severity_rate_pct - r.severity_ci_low_pct), color: INK2, thickness: 1.2, width: 4},
+      customdata: rows.map(r => [fmtInt(r.n), fmtPct(r.severity_ci_low_pct), fmtPct(r.severity_ci_high_pct)]),
+      hovertemplate: "%{y}<br>Major/Extreme: %{text} (95% CI %{customdata[1]} to %{customdata[2]})<br>Deliveries: %{customdata[0]}<extra></extra>"}];
+    xTitle = "Major/Extreme severity rate (%)";
+  }
+  Plotly.react("exploreChart", traces, layoutBase({barmode: "group", showlegend: state.meas === "charges",
+    xaxis: {title: xTitle, gridcolor: GRID, zeroline: false, ticksuffix: state.meas === "charges" ? "" : "%", tickprefix: state.meas === "charges" ? "$" : "", tickformat: state.meas === "charges" ? ",.0f" : ""},
+    height: state.dim === "region" ? 480 : 400}), config);
+  const o = DATA.overall[0];
+  document.getElementById("exploreNote").textContent = state.dim === "region"
+    ? `"Redacted" = ${fmtInt(byLevel(DATA.region, "Redacted").n)} deliveries whose facility and region NYSDOH withholds for confidentiality. All deliveries: mean ${fmtUSD(o.mean_charges)}, median ${fmtUSD(o.median_charges)}, Major/Extreme ${fmtPct(o.severity_rate_pct)}.`
+    : `All deliveries: mean ${fmtUSD(o.mean_charges)}, median ${fmtUSD(o.median_charges)}, Major/Extreme ${fmtPct(o.severity_rate_pct)}.`;
+}
+segInit("dimSeg", "dim", drawExplore); segInit("measSeg", "meas", drawExplore);
+
+// ---------- Within-payer chart ----------
+function drawWithinPayer() {
+  const order = ["Non-Hispanic White", "Hispanic (any race)", "Non-Hispanic Black", "Non-Hispanic Other/Multi", "Unknown ethnicity"].reverse();
+  const m = state.wp, isPct = m === "severity_rate_pct";
+  const tr = ["Medicaid", "Private"].map((p, i) => {
+    const rows = order.map(o => DATA.race_by_payer.find(r => r.payer === p && r.race_ethnicity === o));
+    return {type: "bar", orientation: "h", name: p, y: order, x: rows.map(r => r[m]), marker: {color: i ? ORANGE : BLUE},
+      text: rows.map(r => isPct ? fmtPct(r[m]) : fmtUSD(r[m])), textposition: "outside", cliponaxis: false,
+      customdata: rows.map(r => fmtInt(r.n)), hovertemplate: "%{y}, " + p + "<br>%{text}<br>Deliveries: %{customdata}<extra></extra>"};
+  });
+  Plotly.react("withinPayerChart", tr, layoutBase({barmode: "group",
+    xaxis: {title: isPct ? "Major/Extreme severity rate (%)" : "Mean total charges (USD)", gridcolor: GRID, zeroline: false,
+            ticksuffix: isPct ? "%" : "", tickprefix: isPct ? "" : "$", tickformat: isPct ? "" : ",.0f"}, height: 420}), config);
+}
+segInit("wpSeg", "wp", drawWithinPayer);
+
+// ---------- Allocation simulator ----------
+const A = DATA.allocation, REG = A.regions;
+const Ptot = REG.reduce((s, r) => s + r.predicted_priority, 0), NPtot = REG.reduce((s, r) => s + r.predicted_nonpriority, 0);
+function allocate(share) {     // same rule as scripts/05_models.R and 06_build_web_data.R
+  const s = Math.max(share, A.proportional_share);
+  return REG.map(r => s * A.budget * r.predicted_priority / Ptot + (1 - s) * A.budget * r.predicted_nonpriority / NPtot);
+}
+const approved = allocate(A.approved_share);
+function drawSim() {
+  const share = Number(document.getElementById("shareSlider").value) / 100;
+  document.getElementById("shareValue").textContent = Math.round(share * 100) + "%";
+  const cur = allocate(share), names = REG.map(r => r.region);
+  const ord = names.map((n, i) => i).sort((a, b) => approved[a] - approved[b]);
+  const y = ord.map(i => names[i]);
+  Plotly.react("simChart", [
+    {type: "bar", orientation: "h", name: "Approved 60% rule", y, x: ord.map(i => approved[i]), marker: {color: "#b6d5f8"},
+     hovertemplate: "%{y}<br>Approved 60%%: %{x:$,.0f}<extra></extra>"},
+    {type: "bar", orientation: "h", name: "Selected rule (" + Math.round(share * 100) + "%)", y, x: ord.map(i => cur[i]), marker: {color: BLUE},
+     text: ord.map(i => fmtM(cur[i])), textposition: "outside", cliponaxis: false,
+     hovertemplate: "%{y}<br>Selected rule: %{x:$,.0f}<extra></extra>"}],
+    layoutBase({barmode: "group", margin: {l: 150, r: 60, t: 60, b: 50}, height: 470, legend: {orientation: "h", x: 0, y: 1.14},
+      xaxis: {title: "Grant dollars", gridcolor: GRID, zeroline: false, tickprefix: "$", tickformat: ",.0s"}}), config);
+  const rows = REG.map((r, i) => ({r, v: cur[i], d: cur[i] - approved[i]})).sort((a, b) => b.v - a.v);
+  document.getElementById("simTable").innerHTML = rows.map(x =>
+    `<tr><td>${x.r.region}</td><td>${x.r.priority_facilities} / ${x.r.facilities}</td><td>${fmtUSD(x.v)}</td>` +
+    `<td class="${x.d > 0.5 ? "up" : x.d < -0.5 ? "down" : ""}">${Math.abs(x.d) < 0.5 ? "&mdash;" : (x.d > 0 ? "+" : "&minus;") + fmtUSD(Math.abs(x.d))}</td></tr>`).join("") +
+    `<tr class="total"><td>Total</td><td>${REG.reduce((s, r) => s + r.priority_facilities, 0)} / ${REG.reduce((s, r) => s + r.facilities, 0)}</td><td>${fmtUSD(cur.reduce((s, v) => s + v, 0))}</td><td></td></tr>`;
+  const nyc = REG.findIndex(r => r.region === "New York City");
+  const upstate = REG.map((r, i) => r.priority_facilities === 0 ? i : -1).filter(i => i >= 0);
+  document.getElementById("simCallout").innerHTML =
+    `At <strong>${Math.round(share * 100)}%</strong>, priority facilities receive <strong>${fmtM(Math.max(share, A.proportional_share) * A.budget)}</strong>. ` +
+    `New York City receives <strong>${fmtM(cur[nyc])}</strong>; the ${upstate.length} regions with no priority facility ` +
+    `(${upstate.map(i => REG[i].region).join(", ")}) share <strong>${fmtM(upstate.reduce((s, i) => s + cur[i], 0))}</strong>.`;
+}
+document.getElementById("sliderHelp").textContent =
+  `Without a minimum, allocating purely by predicted volume would give priority facilities ${fmtPct(A.proportional_share * 100)} of the grant. The approved rule is 60%.`;
+document.getElementById("shareSlider").addEventListener("input", drawSim);
+
+// ---------- Model findings ----------
+(function models() {
+  const names = {M1a_ols_charges: "M1a: OLS, region", M1b_ols_charges_facility: "M1b: OLS, facility FE",
+                 M2a_lpm_severity: "M2a: LPM, region", M2b_lpm_severity_facility: "M2b: LPM, facility FE"};
+  document.getElementById("fitTable").innerHTML = DATA.fit.map(f =>
+    `<tr><td>${names[f.model]}</td><td>${f.outcome === "total_charges" ? "Total charges ($)" : "Major/Extreme (0/1)"}</td><td>${f.parameters}</td><td>${f.r_squared.toFixed(3)}</td></tr>`).join("");
+  const terms = [["race_ethnicityNon-Hispanic Black", "Non-Hispanic Black"], ["race_ethnicityHispanic (any race)", "Hispanic (any race)"],
+                 ["race_ethnicityNon-Hispanic Other/Multi", "Non-Hispanic Other/Multi"], ["race_ethnicityUnknown ethnicity", "Unknown ethnicity"],
+                 ["payerMedicaid", "Medicaid"], ["payerMedicare", "Medicare"]];
+  const cell = (model, term, pct) => {
+    const c = DATA.coefficients.find(x => x.model === model && x.term === term);
+    const v = pct ? (c.estimate * 100 >= 0 ? "+" : "&minus;") + Math.abs(c.estimate * 100).toFixed(2) + " pp"
+                  : (c.estimate >= 0 ? "+" : "&minus;") + fmtUSD(Math.abs(c.estimate));
+    const flag = model.endsWith("severity") || model.endsWith("charges") ? (c.p_cluster_facility >= 0.05 ? " &dagger;" : "") : "";
+    return v + flag;
+  };
+  document.getElementById("coefTable").innerHTML = terms.map(([t, l]) =>
+    `<tr><td>${l}</td><td>${cell("M1a_ols_charges", t)}</td><td>${cell("M1b_ols_charges_facility", t)}</td>` +
+    `<td>${cell("M2a_lpm_severity", t, true)}</td><td>${cell("M2b_lpm_severity_facility", t, true)}</td></tr>`).join("");
+
+  const groupsOrd = ["Non-Hispanic Black", "Hispanic (any race)", "Non-Hispanic Other/Multi", "Unknown ethnicity"];
+  const short = {"Non-Hispanic Black": "NH Black", "Hispanic (any race)": "Hispanic", "Non-Hispanic Other/Multi": "NH Other/Multi", "Unknown ethnicity": "Unknown ethnicity"};
+  const panel = (prefix, scale, axis) => ["raw_gap", "within_hospital_gap"].map((k, i) => {
+    const rows = groupsOrd.map(g => DATA.gaps.find(x => x.group === g && x.outcome.startsWith(prefix)));
+    return {type: "bar", name: i ? "Within the same hospital (facility FE)" : "Raw gap (no controls)", x: groupsOrd.map(g => short[g]),
+      y: rows.map(r => r[k] * scale), xaxis: axis[0], yaxis: axis[1], marker: {color: i ? ORANGE : BLUE}, showlegend: prefix === "total",
+      customdata: rows.map(r => r.share_within_hospital_pct),
+      hovertemplate: "%{x}<br>" + (scale === 1 ? "%{y:$,.0f}" : "%{y:.2f} pp") + (i ? "<br>%{customdata}% of raw gap remains within hospital" : "") + "<extra></extra>"};
+  });
+  Plotly.react("gapChart", [...panel("total", 1, ["x", "y"]), ...panel("major", 100, ["x2", "y2"])], {
+    grid: {rows: 2, columns: 1, pattern: "independent", ygap: 0.32}, height: 600, barmode: "group", margin: {l: 70, r: 20, t: 70, b: 40},
+    font: {family: "-apple-system, Segoe UI, Roboto, Arial, sans-serif", size: 12, color: INK}, legend: {orientation: "h", x: 0, y: 1.17},
+    yaxis: {title: "Charges gap ($)", tickprefix: "$", tickformat: ",.0f", gridcolor: GRID}, yaxis2: {title: "Severity gap (pp)", gridcolor: GRID},
+    xaxis: {}, xaxis2: {}, paper_bgcolor: "#fff", plot_bgcolor: "#fff",
+    annotations: [{text: "<b>Gap vs. Non-Hispanic White: charges</b>", xref: "paper", yref: "paper", x: 0, y: 1.02, xanchor: "left", yanchor: "bottom", showarrow: false},
+                  {text: "<b>Gap vs. Non-Hispanic White: Major/Extreme severity</b>", xref: "paper", yref: "paper", x: 0, y: 0.40, xanchor: "left", yanchor: "bottom", showarrow: false}]
+  }, config);
+
+  const c50 = DATA.classification.find(c => c.model === "M2a_lpm_severity" && c.cutoff === 0.5);
+  const cP  = DATA.classification.find(c => c.model === "M2a_lpm_severity" && c.cutoff !== 0.5);
+  document.getElementById("classCallout").innerHTML =
+    `<strong>Predicting complications at admission is hard.</strong> At a 0.50 cutoff Model 2a flags ${fmtInt(c50.TP + c50.FP)} delivery ` +
+    `(accuracy ${fmtPct(c50.accuracy * 100)}, recall ${fmtPct(c50.recall * 100)}): accuracy just reflects how rare the outcome is. At the prevalence cutoff (${cP.cutoff}) ` +
+    `recall rises to ${fmtPct(cP.recall * 100)} but precision is ${fmtPct(cP.precision * 100)} (AUC ${cP.auc.toFixed(3)}). ` +
+    `The models are better suited to explaining <em>who</em> bears the burden than to flagging individual deliveries.`;
+})();
+
+// ---------- Links ----------
+const files = [["Business report (PDF)", "report/static/report.pdf"], ["Business report (LaTeX source)", "report/static/report.tex"],
+  ["Presentation slides", "presentation/slides.md"], ["Model notes", "documentation/model_notes.md"],
+  ["Codebook", "documentation/codebook.md"], ["Data provenance", "documentation/data_provenance.md"],
+  ["Cleaning plan and log", "documentation/wrangling_log.md"], ["Postmortem", "documentation/postmortem.md"],
+  ["Analysis scripts (01-06)", "scripts"], ["Output tables", "output/tables"], ["Figures", "output/figures"], ["README", "README.md"]];
+document.getElementById("links").innerHTML = files.map(([t, p]) =>
+  `<li><a href="${REPO}/${p.includes(".") ? "blob" : "tree"}/main/${p}">${t}</a></li>`).join("");
+document.getElementById("footer").textContent =
+  `All figures on this page are read from the project's output tables (${DATA.generated_from}). ` +
+  `Data: NYSDOH SPARCS De-Identified Hospital Inpatient Discharges 2022, Health Data NY. BUAN 314/370 project.`;
+
+drawExplore(); drawWithinPayer(); drawSim();
+</script>
 </body>
 </html>

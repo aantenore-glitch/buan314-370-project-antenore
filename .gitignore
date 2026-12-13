@@ -5,3 +5,9 @@ data/raw/ny_sparcs_2022_maternal.csv
 .Rhistory
 .RData
 .Rproj.user/
+
+# LaTeX build files
+report/static/*.aux
+report/static/*.log
+report/static/*.out
+report/static/*.toc

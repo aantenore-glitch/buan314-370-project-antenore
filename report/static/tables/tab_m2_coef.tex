@@ -1,0 +1,16 @@
+\begin{table}[H]\centering\footnotesize
+\caption{Model 2: linear probability model on Major/Extreme severity, in percentage points. Reference groups: Non-Hispanic White, Private payer.}\label{tab:m2coef}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{M2a: region} & \multicolumn{3}{c}{M2b: facility FE} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Term & Estimate & (SE) [cluster SE] & $p$ (cluster) & Estimate & (SE) [cluster SE] & $p$ (cluster) \\ \midrule
+Non-Hispanic Black & +7.22 & (0.25) [0.74] & $<$0.001 & +6.19 & (0.26) [0.68] & $<$0.001 \\
+Hispanic (any race) & +4.09 & (0.22) [0.87] & $<$0.001 & +3.38 & (0.23) [0.65] & $<$0.001 \\
+Non-Hispanic Other/Multi & +2.30 & (0.22) [0.55] & $<$0.001 & +1.82 & (0.23) [0.46] & $<$0.001 \\
+Unknown ethnicity & +2.42 & (0.26) [0.71] & $<$0.001 & +1.60 & (0.28) [0.47] & $<$0.001 \\
+Medicaid & $-$0.34 & (0.16) [0.50] & 0.505 & +0.73 & (0.18) [0.29] & 0.013 \\
+Medicare & +6.24 & (0.90) [1.40] & $<$0.001 & +5.80 & (0.91) [1.33] & $<$0.001 \\
+Other government & $-$1.93 & (0.70) [0.78] & 0.015 & $-$0.46 & (0.75) [0.69] & 0.503 \\
+Self-pay or other & $-$0.36 & (0.81) [1.18] & 0.760 & +1.17 & (0.82) [0.79] & 0.143 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Coefficients and standard errors multiplied by 100 (percentage points). Conventional SEs in parentheses; facility-clustered SEs in brackets. Full table: \texttt{model\_coefficients.csv}.
+\end{table}

@@ -299,7 +299,7 @@ if (prop_priority_share >= min_priority) {
 stopifnot(abs(sum(fac$alloc_constrained) - budget) < 1e-6,
           sum(fac$alloc_constrained[fac$priority]) / budget >= min_priority - 1e-9)
 fac_out <- fac[order(-fac$alloc_constrained), ]
-num <- sapply(fac_out, is.numeric); fac_out[num] <- lapply(fac_out[num], function(x) round(x, 4))
+num <- sapply(fac_out, is.numeric); fac_out[num] <- lapply(fac_out[num], function(x) round(x, 6))
 write.csv(fac_out, file.path(tab_dir, "prescriptive_facility_allocation.csv"), row.names = FALSE)
 
 reg <- do.call(rbind, lapply(split(fac, fac$region), function(r) data.frame(

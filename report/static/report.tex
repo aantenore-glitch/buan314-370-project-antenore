@@ -1,0 +1,277 @@
+% Business analytics report -- BUAN 314/370
+% Every number comes from numbers.tex and tables/*.tex, which
+% scripts/07_build_report_assets.R generates from output/tables/.
+% Compiles with pdflatex (Overleaf default). All paths are relative.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\definecolor{brand}{HTML}{0E3D7E}
+\captionsetup{font=small, labelfont=bf}
+\setlist{itemsep=2pt, topsep=4pt}
+\input{numbers.tex}
+
+\newcommand{\keybox}[1]{\par\smallskip\noindent\colorbox{brand!8}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\smallskip}
+
+\title{\color{brand}\textbf{Who Bears the Burden of Childbirth in New York State?}\\[4pt]
+\large Charges, Complications, and a \$10 Million Quality-Improvement Grant\\ across 2022 Inpatient Deliveries}
+\author{Prepared for the New York State Medicaid Health Equity Director\\[2pt]
+\small BUAN 314/370 Business Analytics Project (Antenore)}
+\date{Data: NYSDOH SPARCS De-Identified Hospital Inpatient Discharges, 2022}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+% =====================================================================
+\section*{Executive Summary}
+\addcontentsline{toc}{section}{Executive Summary}
+
+New York's \NDeliveries{} inpatient deliveries in 2022 did not carry the same burden for every mother.
+
+\begin{itemize}
+  \item \textbf{Non-Hispanic Black mothers face higher charges and nearly twice the complication rate.}
+  Their deliveries averaged \BlackMean{} in hospital charges, against \WhiteMean{} for Non-Hispanic White mothers.
+  They were classed as Major or Extreme severity of illness \BlackSev{} of the time, against \WhiteSev{}: \BlackWhiteSevRatio{} times as often.
+  The gap holds within the same payer: \BlackSevMedicaid{} vs.\ \WhiteSevMedicaid{} under Medicaid, and \BlackSevPrivate{} vs.\ \WhiteSevPrivate{} under private insurance.
+  \item \textbf{The gap is not explained by which hospital mothers use.}
+  Comparing mothers in the same hospital, \BlackShareWithinCharges{} of the Black--White charge gap and \BlackShareWithinSev{} of the severity gap remain.
+  \item \textbf{Geography matters for cost.}
+  New York City deliveries averaged \NYCMean{}, against \STMean{} in the Southern Tier.
+  \item \textbf{Admission-time data explain disparities better than they predict individual cases.}
+  Admission-time information explains \ROneA{} of the variance in charges, or \ROneB{} with hospital fixed effects.
+  It explains only \RTwoA{}--\RTwoB{} of the variance in complications, so it is a tool for targeting \emph{groups and facilities}, not for screening individual patients.
+  \item \textbf{Recommended allocation.}
+  Of the \Budget{} grant, \PriorityDollars{} (60\%) goes to the \PriorityFacilities{} of \Facilities{} delivery hospitals where most deliveries are Medicaid-insured and most mothers are women of color.
+  The rest follows each hospital's predicted volume of Major/Extreme deliveries.
+  New York City receives \NYCAlloc{}.
+\end{itemize}
+
+\keybox{\textbf{Recommendation in one line.} Fund the 60\% rule as approved, and pair it with a within-hospital equity review at the priority facilities, because most of the Black--White gap persists inside hospitals.}
+
+\newpage
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Business Questions}
+The project answers three questions for the Health Equity Director, all for New York inpatient deliveries in 2022 (APR DRG 539, 540, 541, 542 and 560):
+\begin{enumerate}
+  \item \textbf{Descriptive.} How did total delivery charges and length of stay differ by race/ethnicity, primary payer, severity and region? Which groups and regions bear the highest financial and clinical burden?
+  \item \textbf{Predictive.} At admission, using only information known then, can we estimate (a) total charges and (b) whether the delivery will have Major or Extreme severity of illness?
+  \item \textbf{Prescriptive.} How should a fixed \$10 million quality-improvement grant be allocated across regions to reduce Major/Extreme deliveries, with at least 60\% going to facilities serving predominantly Medicaid-insured women of color?
+\end{enumerate}
+
+% =====================================================================
+\section{Data and Provenance}
+\begin{itemize}
+  \item \textbf{Source.} \emph{Hospital Inpatient Discharges (SPARCS De-Identified): 2022}, published by the New York State Department of Health on Health Data NY (dataset \texttt{5dtw-tffi}).
+  The de-identified file contains no HIPAA protected health information and is public under the Freedom of Information Law.
+  \item \textbf{Download.} One scripted Socrata API request (\texttt{scripts/01\_download\_data.R}) retrieved the \NRaw{} discharges in APR Major Diagnostic Category 14 (pregnancy, childbirth and the puerperium).
+  The exact URL, timestamp, file size and SHA-256 checksum are recorded in \texttt{documentation/data\_provenance.md}.
+  \item \textbf{Definitions.} Every variable is verified against NYSDOH's official \emph{SPARCS De-Identified Data Dictionary 2022} and \emph{Overview 2022}, saved in \texttt{documentation/reference/}.
+  \item \textbf{Unit of analysis.} One delivery discharge.
+  \item \textbf{Outcomes.} Total charges, in U.S.\ dollars as billed (not payments). A binary indicator of Major or Extreme APR severity of illness.
+  \item \textbf{Admission-time predictors.} Race/ethnicity, primary payer, age group (age at admission, per the dictionary), admission type, and the hospital's region or facility.
+\end{itemize}
+
+% =====================================================================
+\section{Cleaning and Reproducibility}
+Every cleaning step was proposed as a numbered plan, approved before any code ran, and applied by \texttt{scripts/03\_wrangle\_data.R}. The script runs \NChecks{} stop-on-failure checks; all \NChecksPass{} pass. The main steps were:
+\begin{itemize}
+  \item kept the five delivery DRGs and removed \NNonDelivery{} non-delivery stays, giving \NDeliveries{} deliveries;
+  \item parsed charges stored as text;
+  \item recoded top-coded ``120+'' lengths of stay to 120;
+  \item combined race and ethnicity into five groups;
+  \item created the Major/Extreme target, checked against the severity code on every row;
+  \item labelled \RedactedN{} deliveries whose facility and region NYSDOH redacts.
+\end{itemize}
+
+No delivery was dropped after the scope filter. The raw file is read-only, and its checksum is verified before and after each run.
+
+The whole pipeline runs from the repository root with the numbered scripts in \texttt{scripts/} (01 to 07; see the README). Re-running the cleaning script reproduces the processed file byte for byte.
+
+% =====================================================================
+\section{Descriptive Findings}
+
+\subsection{Charges are high and highly skewed}
+The average delivery was charged \AllMean{}, with a median of \AllMedian{}. The distribution has a long right tail: skewness is \ChargesSkew{} and the maximum is \ChargesMax{} (Figure~\ref{fig:dist}). The Major/Extreme severity rate across all deliveries is \AllSev{}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.82\linewidth]{fig01_total_charges_distribution.png}
+\caption{Distribution of total charges per delivery.}\label{fig:dist}
+\end{figure}
+
+\subsection{Race and ethnicity}
+Non-Hispanic Black deliveries averaged \BlackMean{} in charges, \BlackWhiteMeanGap{} more than Non-Hispanic White deliveries (\WhiteMean{}). Their Major/Extreme rate was \BlackSev{}, against \WhiteSev{} (Table~\ref{tab:race}, Figures~\ref{fig:race-ch} and~\ref{fig:race-sev}). Hispanic deliveries averaged \HispMean{}, with a \HispSev{} severity rate.
+
+\input{tables/tab_race.tex}
+
+\begin{figure}[H]\centering
+\begin{minipage}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{fig02_charges_by_race_ethnicity.png}
+\caption{Mean and median charges by race/ethnicity.}\label{fig:race-ch}
+\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{fig03_severity_by_race_ethnicity.png}
+\caption{Major/Extreme rate by race/ethnicity, with 95\% CIs.}\label{fig:race-sev}
+\end{minipage}
+\end{figure}
+
+\subsection{Payer}
+Medicaid (\MedicaidN{} deliveries) and private insurance (\PrivateN{}) together cover almost all deliveries. They have similar mean charges (\MedicaidMean{} vs.\ \PrivateMean{}) and similar severity rates (\MedicaidSev{} vs.\ \PrivateSev{}) (Table~\ref{tab:payer}). The racial gap persists \emph{within} each payer (Table~\ref{tab:withinpayer}, Figure~\ref{fig:withinpayer}). Payer, in other words, does not explain the race gap.
+
+\input{tables/tab_payer.tex}
+\input{tables/tab_within_payer.tex}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{fig09_severity_race_by_payer.png}
+\caption{Major/Extreme rate by race/ethnicity within Medicaid and private insurance.}\label{fig:withinpayer}
+\end{figure}
+
+\subsection{Region and delivery method}
+New York City and Long Island have the highest charges and the highest severity rates of the named regions (Table~\ref{tab:region}, Figure~\ref{fig:region}). The \RedactedN{} redacted deliveries have a \RedactedSev{} Major/Extreme rate.
+
+Cesarean deliveries averaged \CesMean{}, against \VagMean{} for vaginal deliveries, with severity rates of \CesSev{} and \VagSev{} (Figure~\ref{fig:method}). Delivery method is decided after admission, so it is descriptive only and not a model predictor.
+
+\input{tables/tab_region.tex}
+
+\begin{figure}[H]\centering
+\begin{minipage}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{fig05_regional_variation.png}
+\caption{Mean charges vs.\ Major/Extreme rate by region.}\label{fig:region}
+\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{fig06_delivery_method.png}
+\caption{Charges by delivery method.}\label{fig:method}
+\end{minipage}
+\end{figure}
+
+\subsection{What is (and is not) associated with charges}
+Figure~\ref{fig:heat} shows that the strongest associations with charges are with variables known only after admission: total costs, length of stay and delivery method. Among admission-time variables, region shows the strongest association. This is why the predictive models below are restricted to admission-time predictors.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\linewidth]{fig08_association_heatmap.png}
+\caption{Association matrix: $|r|$, Cram\'er's $V$, or correlation ratio, depending on variable types.}\label{fig:heat}
+\end{figure}
+
+% =====================================================================
+\section{Predictive Models}
+
+\subsection{Specification}
+Following the course rules, both models are estimated by ordinary least squares on \emph{all} \NDeliveries{} deliveries, with no train/test split and no class weights:
+\begin{itemize}
+  \item \textbf{Model 1} predicts raw total charges in dollars, with no log transform.
+  \item \textbf{Model 2} is a linear probability model (LPM) for the 0/1 Major/Extreme indicator.
+\end{itemize}
+
+Each model comes in two versions. Versions \textbf{a} use race/ethnicity, primary payer, age group, admission type and region. Versions \textbf{b} replace region with facility fixed effects, which compares mothers \emph{within the same hospital}.
+
+Length of stay, total costs, delivery method and the severity code are never predictors. Standard errors are reported in two forms: conventional, and clustered by facility, which allows for correlated outcomes within hospitals and for the heteroskedasticity built into the LPM.
+
+\input{tables/tab_fit.tex}
+
+\subsection{Model 1: charges}
+Holding payer, age, admission type and region fixed, Non-Hispanic Black deliveries are charged \BlackCoefOneA{} more than Non-Hispanic White deliveries (Table~\ref{tab:m1coef}). The estimate barely changes with facility fixed effects (\BlackCoefOneB{}).
+
+The Hispanic difference in Model 1a (\HispCoefOneA{}) is not significant once standard errors are clustered by facility ($p = \HispCoefOneAp{}$). Medicaid deliveries are charged \MedicaidCoefOneA{} less than privately insured deliveries at comparable hospitals.
+
+\input{tables/tab_m1_coef.tex}
+
+\subsection{Model 2: Major/Extreme severity}
+Non-Hispanic Black deliveries are \BlackCoefTwoA{} percentage points more likely to be Major/Extreme than comparable Non-Hispanic White deliveries, and \BlackCoefTwoB{} points more likely within the same hospital (Table~\ref{tab:m2coef}). Medicaid has no significant effect on severity ($p = \MedicaidCoefTwoAp{}$, clustered).
+
+\input{tables/tab_m2_coef.tex}
+
+\subsection{Within- vs.\ between-hospital gaps}
+The raw Black--White gap is \BlackRawCharges{} in charges and \BlackRawSev{} percentage points in severity. With facility fixed effects these become \BlackWithinCharges{} and \BlackWithinSev{} points: \BlackShareWithinCharges{} and \BlackShareWithinSev{} of the raw gaps remain within hospitals (Table~\ref{tab:gaps}, Figure~\ref{fig:coef}).
+
+The Hispanic and Other/Multi charge gaps, by contrast, are mostly between hospitals. For these groups, part of the gap reflects \emph{where} they deliver.
+
+\input{tables/tab_gaps.tex}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{fig14_model_coefficients_race_payer.png}
+\caption{Race/ethnicity and payer coefficients with and without facility fixed effects (95\% CIs, facility-clustered SEs).}\label{fig:coef}
+\end{figure}
+
+\subsection{Classification performance of the LPM}
+Model 2a's highest fitted probability is \MaxFittedTwoA{}. At the conventional 0.50 cutoff it therefore flags \FlaggedFiftyTwoA{} delivery: accuracy is \AccFiftyTwoA{}, but recall is \RecallFiftyTwoA{}. The high accuracy only reflects how rare the outcome is.
+
+At the prevalence cutoff (\Prevalence{}), recall rises to \RecallPrevTwoA{}, but precision is \PrecPrevTwoA{} and accuracy falls to \AccPrevTwoA{} (Table~\ref{tab:class}, Figure~\ref{fig:fitted}). Facility fixed effects improve ranking ability: AUC rises from \AUCTwoA{} to \AUCTwoB{}. They also produce \BelowZeroTwoB{} fitted values below zero, a known limitation of the LPM.
+
+\input{tables/tab_class.tex}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\linewidth]{fig13_m2a_fitted_probabilities.png}
+\caption{Model 2a fitted probabilities by actual outcome, with both cutoffs.}\label{fig:fitted}
+\end{figure}
+
+\subsection{Influence check: deliveries over \$500{,}000}
+Model 1a's residuals are right-skewed (skewness \ResidSkew{}) and fan out as fitted charges rise.
+
+The \NOverFiveHundred{} deliveries charged over \$500{,}000 are \OverShareRows{} of rows but carry \OverShareSSR{} of the residual sum of squares, and all exceed the Cook's distance threshold (Figure~\ref{fig:cooks}). They are clinically extreme: \OverMajExt{} are Major or Extreme, and the median stay is \OverMedianLOS{} days. No single point dominates: the maximum Cook's distance is \MaxCooks{} and the maximum leverage \MaxLeverage{}.
+
+Dropping these deliveries, or modelling log charges, leaves the race and payer conclusions unchanged (Table~\ref{tab:sens}). Both are reported as sensitivity checks only; the required model keeps raw charges and all rows.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\linewidth]{fig12_m1a_cooks_distance.png}
+\caption{Cook's distance for Model 1a; deliveries over \$500{,}000 highlighted.}\label{fig:cooks}
+\end{figure}
+
+\input{tables/tab_sens.tex}
+
+% =====================================================================
+\section{Prescriptive: Allocating the \$10 Million Grant}
+
+\subsection{Rule}
+\begin{enumerate}
+  \item \textbf{Need.} Each facility's need is its predicted number of Major/Extreme deliveries: the sum of Model 2a probabilities, clipped to $[0,1]$.
+  \item \textbf{Priority facilities.} A facility is a priority facility if at least 50\% of its deliveries are Medicaid-insured \emph{and} at least 50\% of its mothers with known race/ethnicity are women of color (Hispanic, Non-Hispanic Black or Non-Hispanic Other/Multi). \PriorityFacilities{} of \Facilities{} facilities qualify.
+  \item \textbf{Proportional baseline.} Allocating strictly in proportion to need would give priority facilities only \PropShare{} of the grant.
+  \item \textbf{The 60\% rule.} \PriorityDollars{} is instead allocated across priority facilities and the remaining 40\% across all other facilities, each in proportion to need.
+\end{enumerate}
+
+The \RedactedN{} redacted deliveries cannot be funded, since they have no facility. The facility-level allocation is in \texttt{prescriptive\_facility\_allocation.csv}.
+
+\subsection{Result}
+\input{tables/tab_alloc.tex}
+
+New York City, home to \NYCPriorityFac{} of the \PriorityFacilities{} priority facilities, receives \NYCAlloc{} (\NYCPerCase{} per predicted Major/Extreme delivery). The \NoPriorityRegions{} regions with no priority facility each receive \NoPriorityPerCase{} per predicted case. The interactive simulator on the project website shows how these amounts shift as the minimum priority share moves between 50\% and 80\%.
+
+% =====================================================================
+\section{Limitations and Ethical Considerations}
+\begin{itemize}
+  \item \textbf{Charges are not costs or payments.} Charges are list prices, and they vary by hospital. Facility fixed effects absorb this variation, but dollar gaps should not be read as out-of-pocket burden.
+  \item \textbf{Severity is coded, not observed.} APR severity reflects diagnoses coded during the stay. Coding practices may differ across hospitals, which is one reason the within-hospital comparison matters.
+  \item \textbf{Associations, not causes.} The models describe gaps after adjustment; they do not identify why the gaps exist. Unmeasured clinical risk (prior conditions, prenatal care) is not in the de-identified file.
+  \item \textbf{In-sample evaluation.} Per the course rules, all models use every row with no hold-out set, so the fit statistics are optimistic. The LPM is useful for comparing groups but is a weak case-level screening tool.
+  \item \textbf{Race/ethnicity categories are coarse.} ``Other Race'' includes Native American and Asian/Pacific Islander mothers, and some ethnicity is unknown. Results are reported only at group level.
+  \item \textbf{The allocation is a rule, not an optimization.} It allocates by need and does not measure the complications a dollar can prevent: intervention effectiveness is not in SPARCS. The priority definition is a project choice, approved by the client.
+  \item \textbf{Privacy.} The data are de-identified, and redacted records were kept but not individually examined. No result singles out small groups of patients.
+\end{itemize}
+
+% =====================================================================
+\section{Recommendations}
+\begin{enumerate}
+  \item \textbf{Adopt the 60\% allocation as approved.} Direct \PriorityDollars{} of the \Budget{} grant to the \PriorityFacilities{} priority facilities, in proportion to predicted Major/Extreme volume.
+  \item \textbf{Pair funding with a within-hospital equity review.} \BlackShareWithinSev{} of the Black--White severity gap persists inside the same hospital. Priority facilities should stratify maternal-safety metrics (hemorrhage, hypertension and severe maternal morbidity bundles) by race/ethnicity and report them to the Medicaid program.
+  \item \textbf{Protect upstate access.} The \NoPriorityRegions{} regions with no priority facility receive \NoPriorityPerCase{} per predicted case. A small floor, or a regional perinatal-center grant, would keep them from being left behind.
+  \item \textbf{Use the models to target groups, not individual patients.} With recall of \RecallFiftyTwoA{} at the 0.50 cutoff and AUC of \AUCTwoA{}, admission data cannot reliably flag individual high-risk deliveries. Clinical risk screening should rely on prenatal information.
+  \item \textbf{Before scaling, add effectiveness data.} Link the grant to measured complication reductions, so a future round can optimize complications \emph{avoided} per dollar rather than allocate by volume.
+\end{enumerate}
+
+\vfill
+\noindent\footnotesize\textit{Reproducibility:} all tables and figures are generated by \texttt{scripts/01}--\texttt{07} in the project repository. The numbers in this report are inserted automatically from \texttt{output/tables/} via \texttt{numbers.tex}.
+\end{document}
