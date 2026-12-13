@@ -3,7 +3,9 @@
 **Course:** BUAN 314/370  **Author:** Antenore  **Milestones:** 1–2
 **Data:** NY SPARCS Hospital Inpatient Discharges (De-Identified), 2022 (Health Data NY dataset `5dtw-tffi`; see `data_provenance.md`)
 
-**Analysis scope:** inpatient delivery discharges in New York State in calendar year 2022 — APR DRG delivery codes **540** (Cesarean section without sterilization), **541** (Cesarean section with sterilization), **542** (Vaginal delivery with O.R. procedure except sterilization and/or D&C) and **560** (Vaginal delivery); **N = 190,312 deliveries** out of 221,014 discharges in APR MDC 14 (Pregnancy, Childbirth and the Puerperium). The 30,702 non-delivery MDC 14 stays (antepartum, postpartum, abortion and other) are outside the scope.
+**Analysis scope:** inpatient delivery discharges in New York State in calendar year 2022 — APR DRG delivery codes **540** (Cesarean section without sterilization), **541** (Vaginal delivery with sterilization and/or D&C), **542** (Vaginal delivery with O.R. procedure except sterilization and/or D&C) and **560** (Vaginal delivery); **N = 190,312 deliveries** out of 221,014 discharges in APR MDC 14 (Pregnancy, Childbirth and the Puerperium). The 30,702 non-delivery MDC 14 stays (antepartum, postpartum, abortion and other) are outside the scope.
+
+> **Open scope question:** APR DRG **539** (Cesarean section with sterilization, 7,667 discharges) is a delivery but is not in the approved code list. Including it would make N = 197,979. Awaiting the author's decision; see `wrangling_log.md`.
 
 ## Business problem statements
 

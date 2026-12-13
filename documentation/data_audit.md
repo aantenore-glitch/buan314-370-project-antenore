@@ -92,7 +92,7 @@ Pearson, pairwise complete, on every column stored as numbers plus the binary ta
 ## Other checks
 
 - **Exact duplicate rows:** 11. In a de-identified file these may be different patients with identical coded values, so they are kept, not dropped.
-- **Scope:** MDC 14 includes non-delivery stays. Delivery DRGs (540, 541, 542, 560: cesarean and vaginal delivery) = **190,312 rows**; the other 30,702 are antepartum, postpartum, abortion, invalid-diagnosis and a few transplant/ECMO/tracheostomy cases.
+- **Scope:** MDC 14 includes non-delivery stays. Delivery DRGs in the project scope (540 cesarean; 541, 542, 560 vaginal) = **190,312 rows**. The other 30,702 include **7,667 cesarean deliveries with sterilization (APR DRG 539)**, which are outside the approved code list (open question, see `wrangling_log.md`), plus antepartum, postpartum, abortion, invalid-diagnosis and a few transplant/ECMO/tracheostomy cases.
 - **Redacted geography:** 3,349 rows lack hospital service area, county and facility IDs — mostly abortion and antepartum O.R. stays (NYSDOH redacts these). Only 341 are deliveries.
 - **Race/ethnicity:** `race` has only four values and "Other Race" is 34.6% of rows, of which 32,843 are Spanish/Hispanic. A combined race/ethnicity variable (e.g. Hispanic any race, non-Hispanic Black, non-Hispanic White, other/multi, unknown) is needed. Ethnicity is "Unknown" for 10.9%.
 - **Gender:** 39 "M" and 9 "U" on obstetric discharges — likely coding issues; flag, don't drop silently.
