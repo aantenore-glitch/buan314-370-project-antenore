@@ -2,12 +2,13 @@
 
 | Date | Script | Step | Rows before → after | Rationale |
 |---|---|---|---|---|
+| 2026-12-13 | `03_wrangle_data.R` | First run, scope APR DRG 540, 541, 542, 560 | 221,014 → 190,312 rows; 33 → 20 cols | **Superseded** the same day by the 539 scope change below (output SHA-256 `9f7deca…1d94`, 45.2 MB) |
 | 2026-12-13 | `03_wrangle_data.R` | Read raw file (all columns as text) | 221,014 rows × 33 cols | Raw SHA-256 checked against `data_provenance.md` |
-| 2026-12-13 | `03_wrangle_data.R` | 1a: keep APR DRG 540, 541, 542, 560 | 221,014 → 190,312 rows | Delivery scope; 30,702 non-delivery stays removed |
-| 2026-12-13 | `03_wrangle_data.R` | 2a, 3a, 6a: keep 7 duplicates, 44 non-female rows, 51 charges > $500k | 190,312 → 190,312 | Approved: keep all rows |
-| 2026-12-13 | `03_wrangle_data.R` | 4a, 5a: LOS "120 +" → 120 (1 row); charges and costs parsed to numbers | 190,312 → 190,312 | No NA introduced |
-| 2026-12-13 | `03_wrangle_data.R` | 9a, 10a, 11a, 12a: race_ethnicity, binary target, "Redacted" (341 rows), payer and admission grouping | 190,312 → 190,312 | Counts match the plan exactly |
-| 2026-12-13 | `03_wrangle_data.R` | 7a, 8a, 13a, 14a, 15a: drop 17 columns, create 4 (race_ethnicity, payer, delivery_method, major_extreme_severity), rename and type | 33 → 20 cols | Output: 190,312 × 20, 47,400,709 bytes (45.2 MB), SHA-256 `9f7decafd0098198acab411a1f21469f11ea131eedbd81550faa83813b0e1d94`; under 50 MB, so tracked in git |
+| 2026-12-13 | `03_wrangle_data.R` | 1a (revised): keep APR DRG 539, 540, 541, 542, 560 | 221,014 → 197,979 rows | Delivery scope; 23,035 non-delivery stays removed |
+| 2026-12-13 | `03_wrangle_data.R` | 2a, 3a, 6a: keep 7 duplicates, 44 non-female rows, 62 charges > $500k | 197,979 → 197,979 | Approved: keep all rows |
+| 2026-12-13 | `03_wrangle_data.R` | 4a, 5a: LOS "120 +" → 120 (2 rows); charges and costs parsed to numbers | 197,979 → 197,979 | No NA introduced |
+| 2026-12-13 | `03_wrangle_data.R` | 9a, 10a, 11a, 12a: race_ethnicity, binary target, "Redacted" (348 rows), payer and admission grouping | 197,979 → 197,979 | Counts match the expected values in the script |
+| 2026-12-13 | `03_wrangle_data.R` | 7a, 8a, 13a, 14a, 15a: drop 17 columns, create 4 (race_ethnicity, payer, delivery_method, major_extreme_severity), rename and type | 33 → 20 cols | Output: 197,979 × 20, 49,393,136 bytes (47.1 MB), SHA-256 `cd5d14c0d79d16ee167d3b56da3615bee8e27b9e2a137fddb224c6657d689a4b`; under 50 MB, so tracked in git |
 
 ## Cleaning plan — APPROVED (all items option a, 2026-12-13)
 
@@ -16,13 +17,13 @@
 **Input:** `data/raw/ny_sparcs_2022_maternal.csv` (read-only, 221,014 × 33).
 **Output:** `data/processed/ny_sparcs_2022_deliveries_clean.csv`.
 
-**Counts:** item 1 counts are on the full raw file. All later counts are on the 190,312 delivery rows that remain after item 1. All counts come from `scripts/02b_admission_associations.R` and `02_inspect_raw.R`.
+**Counts:** item 1 counts are on the full raw file. Counts in items 2–15 were computed when the plan was approved, on the original 190,312-row scope (without DRG 539). The actual counts on the final 197,979-row scope are in the run log and check table below. All counts come from `scripts/02b_admission_associations.R` and `02_inspect_raw.R`.
 
 **Course constraint:** Part 8 fits OLS on raw `total_charges` and a linear probability model on `major_extreme_severity` with all processed rows, no class weights and no split. The recommendations therefore keep rows wherever possible.
 
 | # | Problem | Evidence | Options (at least two) | Recommended option and why | Rows / values affected | My decision |
 |---|---|---|---|---|---|---|
-| 1 | Non-delivery stays in the file | MDC 14 includes antepartum, postpartum, abortion, invalid-diagnosis, ECMO, tracheostomy and transplant stays; only APR DRG 540/541/542/560 are deliveries | (a) Keep rows where `apr_drg_code` ∈ {540, 541, 542, 560}; (b) keep rows whose CCSR procedure is a delivery procedure (PGN001–PGN004); (c) keep all MDC 14 rows with a `delivery` flag | **(a)** APR DRG is NYSDOH's own grouping, matches the scope in `proposal.md`, and has no missing values (CCSR procedure is 4.4% missing) | 30,702 rows dropped; 221,014 → **190,312** | **Approved: (a)**, 2026-12-13 |
+| 1 | Non-delivery stays in the file | MDC 14 includes antepartum, postpartum, abortion, invalid-diagnosis, ECMO, tracheostomy and transplant stays. The delivery DRGs are 539 and 540 (cesarean) and 541, 542 and 560 (vaginal) | (a) Keep rows where `apr_drg_code` ∈ {539, 540, 541, 542, 560}; (b) keep rows whose CCSR procedure is a delivery procedure (PGN001–PGN004); (c) keep all MDC 14 rows with a `delivery` flag | **(a)** APR DRG is NYSDOH's own grouping, matches the scope in `proposal.md`, and has no missing values (CCSR procedure is 4.4% missing). *Revised 2026-12-13: DRG 539 (Cesarean section with sterilization, 7,667 rows) added at the author's request; the original list (540, 541, 542, 560) gave 190,312 rows* | 23,035 rows dropped; 221,014 → **197,979** | **Approved: (a)**, 2026-12-13; **scope revised to add DRG 539**, 2026-12-13 |
 | 2 | Exact duplicate rows | 11 identical rows in the raw file, 7 among deliveries; the file has no patient or record ID | (a) Keep all; (b) drop the repeats; (c) keep and add a `dup_flag` column | **(a) Keep.** De-identified rows are coarse (age band, zip3, no dates), so two different patients can share every value; dropping would remove real deliveries | 7 rows kept; noted in this log | **Approved: (a)**, 2026-12-13 |
 | 3 | Non-female gender on delivery records | `gender` = M for 35 and U for 9 delivery rows; otherwise constant F | (a) Keep rows, drop the `gender` column; (b) drop the 44 rows; (c) recode them to F | **(a)** The DRG says a delivery happened, so the rows are real deliveries with a gender coding issue. Gender is ~constant and isn't an analysis variable, so dropping the column loses nothing | 44 rows kept; `gender` column dropped | **Approved: (a)**, 2026-12-13 |
 | 4 | Top-coded length of stay | `length_of_stay` stored as text; "120 +" means 120 or more days | (a) Set "120 +" to 120 and convert to integer; (b) set it to NA; (c) drop the row | **(a)** Keeps the row with a conservative lower bound; LOS is descriptive only (not a model predictor) | 1 delivery row (5 in raw file) | **Approved: (a)**, 2026-12-13 |
@@ -42,7 +43,7 @@
 - **Facility and geography:** `facility_id` [permanent_facility_id, text], `facility_name`, `region` [hospital_service_area], `county` [hospital_county]
 - **Patient:** `age_group`, `race`, `ethnicity`, `race_ethnicity` (new)
 - **Payer and admission:** `payer` (grouped, new), `payer_detail` [payment_typology_1], `admission_type` (grouped) [type_of_admission], `ed_indicator` [emergency_department_indicator, 0/1]
-- **Stay and severity:** `drg_code` [apr_drg_code, text], `drg_description`, `delivery_method` (new: Cesarean = 540, Vaginal = 541/542/560 — corrected at implementation, see note), `severity_level` [apr_severity_of_illness, ordered factor Minor < Moderate < Major < Extreme], `major_extreme_severity` (new, 0/1)
+- **Stay and severity:** `drg_code` [apr_drg_code, text], `drg_description`, `delivery_method` (new: Cesarean = 539/540, Vaginal = 541/542/560 — corrected at implementation, see note), `severity_level` [apr_severity_of_illness, ordered factor Minor < Moderate < Major < Extreme], `major_extreme_severity` (new, 0/1)
 - **Measures:** `los_days` [length_of_stay, integer], `total_charges` (numeric, USD), `total_costs` (numeric, USD)
 
 **Planned checks in the script:**
@@ -54,8 +55,9 @@
 ## Run log — `scripts/03_wrangle_data.R` (2026-12-13)
 
 **Before:** `data/raw/ny_sparcs_2022_maternal.csv`, 221,014 rows × 33 columns, SHA-256 `c8c89044…39fd`.
-**After:** `data/processed/ny_sparcs_2022_deliveries_clean.csv`, **190,312 rows × 20 columns**, 47,400,709 bytes (45.2 MB), 0 missing values.
-**Output SHA-256:** `9f7decafd0098198acab411a1f21469f11ea131eedbd81550faa83813b0e1d94`.
+**Scope:** APR DRG 539, 540, 541, 542, 560 (revised item 1a).
+**After:** `data/processed/ny_sparcs_2022_deliveries_clean.csv`, **197,979 rows × 20 columns**, 49,393,136 bytes (47.1 MB), 0 missing values.
+**Output SHA-256:** `cd5d14c0d79d16ee167d3b56da3615bee8e27b9e2a137fddb224c6657d689a4b`.
 **Reproducibility:** run twice from scratch (output deleted first); both runs gave the same SHA-256.
 **Raw file:** SHA-256 identical before and after the run; still read-only.
 
@@ -66,39 +68,39 @@
 | 1 | Raw file SHA-256 matches data_provenance.md | c8c89044d594b67bad61d97215b39df91bf41ebe3e70ff14ed91db4965f339fd | c8c89044d594b67bad61d97215b39df91bf41ebe3e70ff14ed91db4965f339fd | PASS |
 | 2 | Raw rows | 221014 | 221014 | PASS |
 | 3 | Raw columns | 33 | 33 | PASS |
-| 4 | 1a Rows after delivery filter | 190312 | 190312 | PASS |
-| 5 | 1a Non-delivery rows removed | 30702 | 30702 | PASS |
+| 4 | 1a Rows after delivery filter | 197979 | 197979 | PASS |
+| 5 | 1a Non-delivery rows removed | 23035 | 23035 | PASS |
 | 6 | 2a Exact duplicate delivery rows kept | 7 | 7 | PASS |
 | 7 | 3a Non-female delivery rows kept (M, U) | 35; 9 | 35; 9 | PASS |
-| 8 | 4a LOS values '120 +' recoded | 1 | 1 | PASS |
+| 8 | 4a LOS values '120 +' recoded | 2 | 2 | PASS |
 | 9 | 4a LOS NA after conversion | 0 | 0 | PASS |
 | 10 | 5a Charges/costs NA after conversion | 0; 0 | 0; 0 | PASS |
-| 11 | 5a Charges values with commas parsed | 190304 | 190304 | PASS |
-| 12 | 6a Deliveries with charges > $500,000 kept | 51 | 51 | PASS |
+| 11 | 5a Charges values with commas parsed | 197970 | 197970 | PASS |
+| 12 | 6a Deliveries with charges > $500,000 kept | 62 | 62 | PASS |
 | 13 | 7a birth_weight entirely empty | 0 | 0 | PASS |
 | 14 | 8a Constant columns (year, MDC code, MDC description) have one value | 1; 1; 1 | 1; 1; 1 | PASS |
-| 15 | 9a race_ethnicity counts (Hisp, NHW, NHB, NH Other/Multi, Unknown) | 37380; 82864; 20401; 29011; 20656 | 37380; 82864; 20401; 29011; 20656 | PASS |
+| 15 | 9a race_ethnicity counts (Hisp, NHW, NHB, NH Other/Multi, Unknown) | 39656; 86041; 21163; 29766; 21353 | 39656; 86041; 21163; 29766; 21353 | PASS |
 | 16 | 10a Severity label missing | 0 | 0 | PASS |
 | 17 | 10a Target agrees with severity code >= 3 on every row | 0 | 0 | PASS |
-| 18 | 10a Target = 1 count | 22569 | 22569 | PASS |
-| 19 | 11a Redacted rows (facility ID blank) | 341 | 341 | PASS |
+| 18 | 10a Target = 1 count | 23590 | 23590 | PASS |
+| 19 | 11a Redacted rows (facility ID blank) | 348 | 348 | PASS |
 | 20 | 11a Name 'Redacted for Confidentiality' and blank region/county on exactly the same rows | TRUE; TRUE; TRUE | TRUE; TRUE; TRUE | PASS |
-| 21 | 12a Admission rows regrouped to 'Other or not available' | 200 | 200 | PASS |
+| 21 | 12a Admission rows regrouped to 'Other or not available' | 205 | 205 | PASS |
 | 22 | 12a Every payer value is mapped | TRUE | TRUE | PASS |
-| 23 | 12a payer counts (Medicaid, Private, Medicare, Other gov, Self-pay/other) | 92982; 92288; 1258; 2171; 1613 | 92982; 92288; 1258; 2171; 1613 | PASS |
-| 24 | 15a Delivery method matches DRG code (540 Cesarean; 541/542/560 Vaginal) | TRUE | TRUE | PASS |
-| 25 | 15a Delivery method counts (Cesarean, Vaginal) | 60157; 130155 | 60157; 130155 | PASS |
+| 23 | 12a payer counts (Medicaid, Private, Medicare, Other gov, Self-pay/other) | 97022; 95643; 1379; 2247; 1688 | 97022; 95643; 1379; 2247; 1688 | PASS |
+| 24 | 15a Delivery method matches DRG code (539/540 Cesarean; 541/542/560 Vaginal) | TRUE | TRUE | PASS |
+| 25 | 15a Delivery method counts (Cesarean, Vaginal) | 67824; 130155 | 67824; 130155 | PASS |
 | 26 | 15a ED indicator only Y/N | TRUE | TRUE | PASS |
-| 27 | 15a Final rows | 190312 | 190312 | PASS |
+| 27 | 15a Final rows | 197979 | 197979 | PASS |
 | 28 | 15a Final columns | 20 | 20 | PASS |
 | 29 | 15a No missing values in any column | 0 | 0 | PASS |
 | 30 | 15a Facility IDs keep leading zeros (6 characters or 'Redacted') | TRUE | TRUE | PASS |
-| 31 | 15a Charges sum unchanged by cleaning | 6175687451.05 | 6175687451.05 | PASS |
-| 32 | Output re-reads with same dimensions | 190312; 20 | 190312; 20 | PASS |
+| 31 | 15a Charges sum unchanged by cleaning | 6495943381.99 | 6495943381.99 | PASS |
+| 32 | Output re-reads with same dimensions | 197979; 20 | 197979; 20 | PASS |
 | 33 | Raw file SHA-256 unchanged after run | c8c89044d594b67bad61d97215b39df91bf41ebe3e70ff14ed91db4965f339fd | c8c89044d594b67bad61d97215b39df91bf41ebe3e70ff14ed91db4965f339fd | PASS |
 
 ### Notes from implementation
 
 1. **Facility name on redacted rows (item 11a).** The first run stopped at a check that expected `facility_name` to be blank on the 341 redacted rows. The source actually holds "Redacted for Confidentiality" on exactly those rows (and on no row that has a facility ID). The check was corrected to test for that label; the approved action — set facility ID, name, region and county to "Redacted" — is unchanged.
-2. **Delivery method codes (item 15a).** The plan said "Cesarean = 540/541", which was wrong. NYSDOH's descriptions are 541 = *Vaginal delivery with sterilization and/or D&C* and 542 = *Vaginal delivery with O.R. procedure except sterilization and/or D&C*. The script derives `delivery_method` from the DRG description, checked against the codes: Cesarean 60,157 (540), Vaginal 130,155 (541, 542, 560).
-3. **Open scope question — APR DRG 539.** *Cesarean section with sterilization* is APR DRG **539** (7,667 discharges), which is not in the approved scope (540, 541, 542, 560). The approved filter was applied as decided; including 539 would make N = 197,979 and needs the author's decision.
+2. **Delivery method codes (item 15a).** The plan said "Cesarean = 540/541", which was wrong. NYSDOH's descriptions are 541 = *Vaginal delivery with sterilization and/or D&C* and 542 = *Vaginal delivery with O.R. procedure except sterilization and/or D&C*. The script derives `delivery_method` from the DRG description, checked against the codes: Cesarean 60,157 (540), Vaginal 130,155 (541, 542, 560) on the first run; after the scope change, Cesarean 67,824 (539, 540).
+3. **Scope change — APR DRG 539 (resolved).** *Cesarean section with sterilization* is APR DRG 539 (7,667 discharges), which was missing from the approved list. On 2026-12-13 the author added it to item 1a. The script's filter and every expected count were updated from measured values, and the script was re-run twice from scratch: N = 197,979, 33 of 33 checks PASS, identical output SHA-256 both times. The output grew from 45.2 MB to 47.1 MB (49,393,136 bytes), still under 50 MB. `scripts/02b_admission_associations.R` was re-run on the same scope so the scorecard figures match.

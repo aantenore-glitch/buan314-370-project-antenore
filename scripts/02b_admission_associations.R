@@ -1,6 +1,6 @@
 # 02b_admission_associations.R
 # Read-only: associations between admission-time categorical predictors and
-# the two targets, on the delivery subset (APR DRG 540, 541, 542, 560), held
+# the two targets, on the delivery subset (APR DRG 539, 540, 541, 542, 560), held
 # in memory only. Nothing is written to data/. Results go to output/tables/.
 # Also counts the rows each cleaning-plan item would affect (no changes made).
 #
@@ -11,7 +11,7 @@ raw <- read.csv("data/raw/ny_sparcs_2022_maternal.csv", colClasses = "character"
 out_dir <- "output/tables"
 to_num <- function(x) suppressWarnings(as.numeric(gsub(",", "", sub(" \\+$", "", x))))
 
-d <- raw[raw$apr_drg_code %in% c("540", "541", "542", "560"), ]
+d <- raw[raw$apr_drg_code %in% c("539", "540", "541", "542", "560"), ]
 d$charges <- to_num(d$total_charges)
 d$major_extreme <- as.integer(d$apr_severity_of_illness %in% c("Major", "Extreme"))
 
